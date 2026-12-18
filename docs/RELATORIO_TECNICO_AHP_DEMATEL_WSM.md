@@ -17,7 +17,7 @@ A execução usa a base de vendas fornecida pela empresa, com 200 registros (202
 
 ## 2. AHP
 
-As matrizes foram montadas a partir dos julgamentos numéricos do respondente, com média geométrica e cálculo do autovetor principal. As três rodadas de maximização de valor estão na planilha: CR recalculados 0,2541, 0,1009 e 0,0559; somente a terceira compõe S0.
+As matrizes foram montadas a partir dos julgamentos numéricos do respondente, com média geométrica e cálculo do autovetor principal. As três rodadas de maximização de valor estão na planilha: CR recalculados 0,2541, 0,1009 (o arquivo de entradas registra 0,1010 como valor informado) e 0,0559; somente a terceira compõe S0.
 
 | Matriz | CR recalculado |
 |---|---:|
@@ -38,7 +38,7 @@ As matrizes foram montadas a partir dos julgamentos numéricos do respondente, c
 | Dependência de fornecedor | 1,02% | custo |
 | Exigência técnica da surfaçagem | 1,02% | benefício |
 
-O bloco 2×2 de aderência tem RC zero por construção; isso não é descrito como consistência perfeita do respondente. A disponibilidade permanece com nota 9 em todos os quatro tipos, peso de 18,53%, e contribuição constante para as 83 famílias.
+O bloco 2×2 de aderência tem CR zero por construção; isso não é descrito como consistência perfeita do respondente. A disponibilidade permanece com nota 9 em todos os quatro tipos, peso de 18,53%, e contribuição constante para as 83 famílias.
 
 ## 3. DEMATEL positivo
 
@@ -50,7 +50,7 @@ As regras Apriori são obtidas dos 200 registros. Para cada par de famílias da 
 | 3 | 1,50 ≤ lift < 2,00 |
 | 4 | lift ≥ 2,00 |
 
-A matriz de entrada positiva é mantida simétrica. O cálculo não separa na matriz a direção entre antecedente e consequente; essa simetria é uma limitação metodológica declarada. A cobertura da rede positiva entre os pares das 83 famílias é 0,35%.
+A matriz de entrada positiva é mantida simétrica. O cálculo não separa na matriz a direção entre antecedente e consequente; essa simetria é uma limitação metodológica declarada. A cobertura da rede positiva entre os pares das 83 famílias é 35,38%.
 
 S2 usa limites observados por quartis: Q1 = 1,1646, Q2 = 1,2605 e Q3 = 1,4170.
 
@@ -63,7 +63,7 @@ Para cada par `i,j`:
 
 S0 discretiza os valores positivos por quartis 0,25, 0,50 e 0,75. Não aplica ponderação por volume e mantém o critério como custo, invertendo a nota antes da soma WSM. S4 testa proximidade de preço sem ponderação por volume; S5 adiciona essa ponderação, reproduzindo a configuração anterior.
 
-A cobertura negativa é 0,67% dos pares avaliados nas 83 famílias.
+A cobertura negativa é 66,59% dos pares avaliados nas 83 famílias.
 
 ## 5. DEMATEL e WSM
 
@@ -90,7 +90,7 @@ O WSM calcula `F_i = Σ_j (e_ij × w_j)` para as nove notas normalizadas. S0 tra
 | 9 | LT PRECISION BLUE 1.56 Trivex VERDE (INT) | 6,337 | 18 |
 | 10 | BVS PRECISION EASY 1.59 CR-39 (INT) | 6,335 | 24 |
 
-S0 processa 200 registros, encontra 21 regras e classifica 83 famílias na unidade de análise. Cobertura positiva: 0,35%; cobertura negativa: 0,67%; famílias desconectadas nas duas redes: 0; grupos com vetor de atributos idêntico: 7.
+S0 processa 200 registros, encontra 21 regras e classifica 83 famílias na unidade de análise. Cobertura positiva: 35,38%; cobertura negativa: 66,59%; famílias desconectadas nas duas redes: 0; grupos com vetor de atributos idêntico: 7.
 
 Contra ABC, Spearman = 0,0931, top 10 em comum = 3, top 20 em comum = 9; subiram 39, desceram 44, mesma posição 0.
 
@@ -118,9 +118,10 @@ S1 resume a faixa das 18 rodadas; as listas de entrada e saída são a união da
 
 ## 9. Reprodutibilidade
 
-Na raiz do repositório, com Python 3.12 e as dependências listadas em `requirements.txt`:
+Na raiz do repositório, com Python 3.12 ou superior:
 
 ```bash
+pip install -e .
 python -m lentes framework
 python -m lentes planilhas
 python -m lentes relatorios

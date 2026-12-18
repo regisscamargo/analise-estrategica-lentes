@@ -56,7 +56,7 @@ VOL     1/3     1/7     1
 
 λmax = 3,0649 · CI = 0,0324 · **CR = 0,0559** · prioridades locais: 0,1884 · 0,7306 · 0,0810
 
-Rodadas descartadas, a registrar na planilha: `a(MARG,FAT)=5, a(FAT,VOL)=5, a(MARG,VOL)=5` com CR = 0,2541, e `a(MARG,FAT)=5, a(FAT,VOL)=5, a(MARG,VOL)=9` com CR = 0,1010.
+Rodadas descartadas, a registrar na planilha: `a(MARG,FAT)=5, a(FAT,VOL)=5, a(MARG,VOL)=5` com CR = 0,2541, e `a(MARG,FAT)=5, a(FAT,VOL)=5, a(MARG,VOL)=9` com CR recalculado = 0,1009 (informado: 0,1010).
 
 ### 3.3 Aderência estratégica
 

@@ -58,7 +58,7 @@ Os registros analisados foram obtidos dos **arquivos CSV e das planilhas forneci
 | Famílias distintas | 193 |
 | Unidades vendidas | 822 |
 | Faturamento | R$ 270.088,32 |
-| Margem acumulada | R$ 33.196,72 (12,30%) |
+| Margem acumulada | R$ 33.196,72 (12,29%) |
 | Período observado | 2025-07-08 a 2026-07-08 |
 | SHA-256 da base | `9851abec0506e870082a5479a6bdef7463360909b1c18e4738c0caed94108c0b` |
 
@@ -92,7 +92,7 @@ A base publicada é o **insumo oficial** da pesquisa. O repositório não inclui
 | **Curva ABC** | Cortes em 80% e 95% de faturamento acumulado | A: 83 famílias (79,95%); B: 60 (15,04%); C: 50 (5,01%) |
 | **Matriz BCG adaptada** | Medianas da coorte: volume = 3 unidades e margem bruta = 10,88%; "alto" = maior ou igual à mediana | Cada família cai em um dos quatro quadrantes |
 | **Regras de associação** | Apriori com suporte mínimo 5% e confiança mínima 30% | 21 regras; medem **coocorrência de atributos no registro**, não compras agrupadas |
-| **AHP** | Nove critérios, 13 comparações par a par, média geométrica e autovetor principal | Três rodadas de valor: duas descartadas por CR 0,2541 e 0,1010; válida com CR 0,0559. Matriz de dimensões com CR 0,0978 |
+| **AHP** | Nove critérios, 13 comparações par a par, média geométrica e autovetor principal | Três rodadas de valor: duas descartadas por CR recalculado 0,2541 e 0,1009 (informado 0,1010); válida com CR 0,0559. Matriz de dimensões com CR 0,0978 |
 | **respondente único** | Média geométrica mantida no código mesmo com um julgador | Permite ampliar o painel no futuro sem mudar o cálculo |
 | **DEMATEL positivo** | Intensidade derivada do lift das regras, ponderada pela confiança; discretização por quartis | Matriz simétrica: não separa antecedente de consequente na entrada |
 | **DEMATEL negativo** | Risco de canibalização = Jaccard × diferença relativa de preço | Tratado como critério de custo no WSM |
@@ -210,7 +210,7 @@ pip install -e .
 A instalação traz as versões fixadas (as mesmas de `requirements.txt`) e o comando `lentes`, equivalente a `python -m lentes`.
 
 ```bash
-lentes <comando>      # ou: python -m lentes <comando>
+lentes -h             # ou: python -m lentes -h (lista os comandos)
 lentes tudo           # executa todos, na ordem da tabela
 ```
 
@@ -304,7 +304,7 @@ As duas respostas pedidas — **(1) registros descartados, meses e produtos espe
 |---|---|
 | É o preço efetivo de cada transação? | **Não.** `Preco_Unitario` é o preço **médio por linha** apurado no período; não existe identificador de pedido. |
 | É uma tabela de preços? | **Não.** Há 200 preços distintos em 200 registros, e a mesma família aparece com valores diferentes (ex.: `LT PRECISION 1.59 Trivex MA (PERTO)`: R$ 423,32 / 248,19 / 368,90). |
-| Como citar na dissertação | "Preço unitário médio de venda por registro, conforme consolidado dos relatórios fornecidos pela empresa." |
+| Como citar na dissertação | "Preço unitário médio de venda por registro, conforme fornecido/consolidado a partir dos relatórios da empresa." |
 | Dá para separar preço de lista, desconto e preço efetivo? | **Não.** A base não registra descontos, promoções, condições comerciais nem vigência de tabela. |
 
 ### Outras limitações

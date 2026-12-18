@@ -1,6 +1,6 @@
 # ruff: noqa: E501, W291 -- linhas do Markdown gerado (dois espaços finais = quebra).
 """Textos em Markdown gerados pela rodada: números, respostas ao briefing e legendas."""
-from lentes.comum.caminhos import DOCS
+from lentes.comum.caminhos import DOCS, RAIZ
 from lentes.comum.formatacao import br
 from lentes.framework.cenarios import ordem_decrescente
 from lentes.framework.parametros import PASTA_SAIDA
@@ -104,8 +104,10 @@ def respostas_briefing(a: Analise) -> str:
     q25, q50, q75 = a.cenarios["S2"].opcoes.cortes_lift[1:]
     s2 = a.comparacoes["S2"]
     versoes = versoes_software()
-    graficos = "\n".join(f"- {nome}: existe no repositório em `{caminho}`."
-                         for nome, caminho in GRAFICOS_ANTERIORES)
+    graficos = "\n".join(
+        f"- {nome}: {'existe' if (RAIZ / caminho).exists() else 'não foi encontrado'} "
+        f"no repositório em `{caminho}`."
+        for nome, caminho in GRAFICOS_ANTERIORES)
     progressiva_ar = p.tipo_material_revestimento[("PROGRESSIVA", "ULTRAVEX", "AR")]
     progressiva_trivex = p.tipo_material[("PROGRESSIVA", "Trivex")]
     return f"""# Respostas às perguntas da seção 7

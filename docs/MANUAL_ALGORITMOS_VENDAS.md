@@ -25,6 +25,7 @@ Cada linha registra uma família de lente, seus atributos técnicos (tipo, índi
 | `lentes framework` | Recalcula o ranking que combina nove critérios e gera tabelas e figuras. |
 | `lentes planilhas` | Exporta as planilhas com os resultados. |
 | `lentes relatorios` | Atualiza os relatórios em Markdown. |
+| `lentes resumo` | Inspeciona a base tabular (estrutura, estatísticas e totais). |
 
 ---
 

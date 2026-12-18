@@ -33,7 +33,7 @@ O respondente comparou os critérios em três rodadas no bloco de valor. A terce
 | Dependência de fornecedor | 1,02% | custo |
 | Exigência técnica da surfaçagem | 1,02% | benefício |
 
-| Matriz | RC |
+| Matriz | CR |
 |---|---:|
 | Dimensões | 0,0978 |
 | Valor (3ª rodada) | 0,0559 |
@@ -96,7 +96,7 @@ Cada cenário é comparado a S0. As sobreposições do top 10 e top 20 são perc
 | S7 | Sem disponibilidade; renormalização dos pesos restantes | 1,0000 | 100 | 100 |
 | S8 | Exigência técnica como custo | 0,9992 | 100 | 100 |
 
-S1 resume o mínimo e o máximo das 18 perturbações. S6 é a maior mudança: Spearman 0,8695, abaixo da referência de 0,90, com 70% de sobreposição no top 10 e no top 20. S0 contra a configuração anterior, reproduzida como S5, tem Spearman 0,9926, acima do limite de 0,95 definido no briefing.
+S1 resume o mínimo e o máximo das 18 perturbações. S6 é a maior mudança: Spearman 0,8695, abaixo da referência de 0,90, com 70% de sobreposição no top 10 e 70% no top 20. S0 contra a configuração anterior, reproduzida como S5, tem Spearman 0,9926, acima do limite de 0,95 definido no briefing.
 
 ## Limitações para a interpretação
 

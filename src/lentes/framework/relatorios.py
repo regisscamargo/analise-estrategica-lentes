@@ -120,7 +120,7 @@ O respondente comparou os critérios em três rodadas no bloco de valor. A terce
 |---|---:|---|
 {weight_rows}
 
-| Matriz | RC |
+| Matriz | CR |
 |---|---:|
 {cr_rows}
 
@@ -160,7 +160,7 @@ Cada cenário é comparado a S0. As sobreposições do top 10 e top 20 são perc
 |---|---|---:|---:|---:|
 {_linhas_cenarios(d, ROTULOS_CENARIOS["S1"], False)}
 
-S1 resume o mínimo e o máximo das 18 perturbações. S6 é a maior mudança: Spearman {br(scenarios['S6']['spearman_vs_S0'],4)}, abaixo da referência de 0,90, com 70% de sobreposição no top 10 e no top 20. S0 contra a configuração anterior, reproduzida como S5, tem Spearman {br(old_rho,4)}, acima do limite de 0,95 definido no briefing.
+S1 resume o mínimo e o máximo das 18 perturbações. S6 é a maior mudança: Spearman {br(scenarios['S6']['spearman_vs_S0'],4)}, abaixo da referência de 0,90, com {br(scenarios['S6']['top10_overlap_pct'],0)}% de sobreposição no top 10 e {br(scenarios['S6']['top20_overlap_pct'],0)}% no top 20. S0 contra a configuração anterior, reproduzida como S5, tem Spearman {br(old_rho,4)}, acima do limite de 0,95 definido no briefing.
 
 ## Limitações para a interpretação
 
@@ -189,8 +189,9 @@ def relatorio_tecnico(d: dict) -> str:
     qcuts = d["parameters"]["lift_quartile_cuts"][1:]
     old_rho = d["spearman_S0_vs_07_10_configuration"]
     first_date, last_date = base["first_date"], base["last_date"]
-    negative_coverage = d["negative_coverage"]
-    positive_coverage = d["positive_coverage"]
+    # O JSON guarda coberturas como frações; percent() espera um valor já em percentual.
+    negative_coverage = d["negative_coverage"] * 100
+    positive_coverage = d["positive_coverage"] * 100
 
     return f"""# Relatório técnico: AHP, DEMATEL e WSM
 
@@ -211,7 +212,7 @@ A execução usa a base de vendas fornecida pela empresa, com {base['records']} 
 
 ## 2. AHP
 
-As matrizes foram montadas a partir dos julgamentos numéricos do respondente, com média geométrica e cálculo do autovetor principal. As três rodadas de maximização de valor estão na planilha: CR recalculados 0,2541, 0,1009 e 0,0559; somente a terceira compõe S0.
+As matrizes foram montadas a partir dos julgamentos numéricos do respondente, com média geométrica e cálculo do autovetor principal. As três rodadas de maximização de valor estão na planilha: CR recalculados 0,2541, 0,1009 (o arquivo de entradas registra 0,1010 como valor informado) e 0,0559; somente a terceira compõe S0.
 
 | Matriz | CR recalculado |
 |---|---:|
@@ -221,7 +222,7 @@ As matrizes foram montadas a partir dos julgamentos numéricos do respondente, c
 |---|---:|---|
 {weight_rows}
 
-O bloco 2×2 de aderência tem RC zero por construção; isso não é descrito como consistência perfeita do respondente. A disponibilidade permanece com nota 9 em todos os quatro tipos, peso de 18,53%, e contribuição constante para as {qualification['family_count']} famílias.
+O bloco 2×2 de aderência tem CR zero por construção; isso não é descrito como consistência perfeita do respondente. A disponibilidade permanece com nota 9 em todos os quatro tipos, peso de 18,53%, e contribuição constante para as {qualification['family_count']} famílias.
 
 ## 3. DEMATEL positivo
 
@@ -281,9 +282,10 @@ S1 resume a faixa das 18 rodadas; as listas de entrada e saída são a união da
 
 ## 9. Reprodutibilidade
 
-Na raiz do repositório, com Python 3.12 e as dependências listadas em `requirements.txt`:
+Na raiz do repositório, com Python 3.12 ou superior:
 
 ```bash
+pip install -e .
 python -m lentes framework
 python -m lentes planilhas
 python -m lentes relatorios

@@ -68,7 +68,7 @@ def pontuar(familia: dict, media_margem: float, media_qtd: float) -> float:
     else:
         nota_part = 40 if participacao >= 0.5 else 20
 
-    # Soma na ordem margem, volume, participação: desempates dependem do arredondamento.
+    # Combina margem (40%), volume (35%) e participação (25%) na ordem dos termos abaixo.
     return (PESO_MARGEM * nota_margem + PESO_VENDA * nota_venda
             + PESO_PARTICIPACAO * nota_part)
 

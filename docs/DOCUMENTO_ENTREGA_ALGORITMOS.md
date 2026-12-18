@@ -127,7 +127,7 @@ A unidade de análise do ranking é a coorte de 83 famílias da Classe A (`data/
 | Registros | 200 |
 | Unidades vendidas | 822 |
 | Faturamento | R$ 270.088,32 |
-| Margem total | R$ 33.196,72 (12,3%) |
+| Margem total | R$ 33.196,72 (12,29%) |
 | Famílias distintas | 193 |
 | Período | Jul 2025 – Jul 2026 |
 

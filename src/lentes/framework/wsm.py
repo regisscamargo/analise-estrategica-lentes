@@ -40,7 +40,7 @@ def notas_do_painel(produtos: Sequence[Produto], notas: dict) -> dict[str, np.nd
     faltantes = {}
     for secao, campo in NOTAS_PAINEL.values():
         usadas = set().union(*(getattr(p, campo) for p in produtos))
-        if ausentes := sorted(usadas - set(notas[secao])):
+        if ausentes := sorted(usadas - set(notas[secao].keys())):
             faltantes[secao] = ausentes
     if faltantes:
         raise ValueError(

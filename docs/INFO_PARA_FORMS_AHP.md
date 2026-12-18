@@ -69,7 +69,7 @@ As top 83 famílias acumulam ~79,9% do faturamento. O 84º item já ultrapassa 8
 
 Colunas `Tipos / Índices / Materiais / Revestimentos` trazem o(s) valor(es) da(s) coluna(s) original(is).
 Quando há `|` (ex.: `BIFOCAL|MONOFOCAL`), a família tem mais de um registro com atributos diferentes
-— o detalhe linha a linha está no arquivo `classeA_88_registros.csv`.
+— o detalhe linha a linha está no arquivo `data/classe_a_registros.csv`.
 
 | # | Família | Tipos | Índices | Materiais | Revestimentos | Qtd_Total | Valor_Total (R$) | Margem_Total (R$) |
 |---|---|---|---|---|---|---|---|---|
