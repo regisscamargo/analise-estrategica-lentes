@@ -4,16 +4,6 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from reportlab.lib import colors
-from reportlab.lib.enums import TA_CENTER, TA_LEFT
-from reportlab.lib.pagesizes import A4
-from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
-from reportlab.lib.units import cm
-from reportlab.platypus import (
-    KeepTogether, ListFlowable, ListItem, PageBreak, Paragraph, Preformatted, SimpleDocTemplate,
-    Spacer, Table, TableStyle,
-)
-
 
 ROOT = Path(__file__).resolve().parents[2]
 DOCS = ROOT / "docs"
@@ -99,7 +89,7 @@ def make_docs() -> tuple[str, str]:
 
 **Rodada:** S0, recalculada conforme o briefing final  
 **Base:** {base['records']} registros, de {first_date} a {last_date}  
-**Coorte do ranking:** 83 famílias da Classe A qualificadas
+**Coorte do ranking:** {qualification['family_count']} famílias da Classe A qualificadas
 
 ## Para que serve
 
@@ -107,9 +97,9 @@ O estudo organiza informações de vendas e julgamentos numéricos do respondent
 
 ## Quais dados entram
 
-- Os 200 registros da base dão origem às regras de associação e aos agregados do portfólio.
-- O portfólio completo contém 193 famílias distintas. A curva ABC e a caracterização geral usam esse universo, conforme o briefing.
-- O DEMATEL e o WSM classificam as mesmas 83 famílias da Classe A qualificadas, registradas em `src/framework/familias_qualificadas.json`.
+- Os {base['records']} registros da base dão origem às regras de associação e aos agregados do portfólio.
+- O portfólio completo contém {DATA['family_count_total']} famílias distintas. A curva ABC e a caracterização geral usam esse universo, conforme o briefing.
+- O DEMATEL e o WSM classificam as mesmas {qualification['family_count']} famílias da Classe A qualificadas, registradas em `src/framework/familias_qualificadas.json`.
 - A base não contém identificador de pedido. Portanto, não permite contar pedidos nem distinguir pedidos com vários produtos. As regras representam coocorrência de atributos em um registro, não compras agrupadas por pedido.
 
 ## Como o ranking é calculado
@@ -152,7 +142,7 @@ O WSM soma, para cada família, o peso global multiplicado pela nota de cada cri
 |---:|---|---:|---:|
 {top_rows}
 
-Na comparação das 83 famílias, o Spearman WSM × ABC é {br(abc['spearman'],4)}. Há {abc['top10_common']} famílias em comum no top 10 e {abc['top20_common']} no top 20; {abc['subiram']} subiram, {abc['desceram']} desceram e {abc['mesma_posicao']} mantiveram a posição.
+Na comparação das {qualification['family_count']} famílias, o Spearman WSM × ABC é {br(abc['spearman'],4)}. Há {abc['top10_common']} famílias em comum no top 10 e {abc['top20_common']} no top 20; {abc['subiram']} subiram, {abc['desceram']} desceram e {abc['mesma_posicao']} mantiveram a posição.
 
 ## Sensibilidade
 
@@ -179,7 +169,7 @@ Os gráficos G1–G9 e as tabelas T1–T10 acompanham este repositório em `resu
 """
 
     top_rule = DATA["rules"][0] if DATA["rules"] else None
-    rules_note = "Foram calculadas 21 regras a partir dos 200 registros; suporte mínimo 5%, confiança mínima 30%." if top_rule else "Nenhuma regra foi encontrada."
+    rules_note = "Foram calculadas {len(DATA['rules'])} regras a partir dos {base['records']} registros; suporte mínimo 5%, confiança mínima 30%." if top_rule else "Nenhuma regra foi encontrada."
     negative_coverage = DATA["negative_coverage"]
     positive_coverage = DATA["positive_coverage"]
     top10 = ranking[:10]
@@ -202,12 +192,12 @@ Os gráficos G1–G9 e as tabelas T1–T10 acompanham este repositório em `resu
 **Versão:** rodada final S0  
 **Base:** `{base['file']}`  
 **Registros:** {base['records']}  
-**Unidade de análise do ranking:** 83 famílias da Classe A qualificadas
+**Unidade de análise do ranking:** {qualification['family_count']} famílias da Classe A qualificadas
 **Ambiente:** Python {DATA['software_versions']['python']}, NumPy {DATA['software_versions']['numpy']}, pandas {DATA['software_versions']['pandas']}, Matplotlib {DATA['software_versions']['matplotlib']}
 
 ## 1. Escopo e proveniência
 
-A execução usa a base de vendas fornecida pela empresa, com {base['records']} registros ({first_date} a {last_date}) e {DATA['family_count_total']} famílias distintas. A caracterização geral ABC e a adaptação da matriz BCG usam o universo completo. O DEMATEL e o WSM usam somente as 83 famílias da Classe A qualificadas, registradas em `src/framework/familias_qualificadas.json`.
+A execução usa a base de vendas fornecida pela empresa, com {base['records']} registros ({first_date} a {last_date}) e {DATA['family_count_total']} famílias distintas. A caracterização geral ABC e a adaptação da matriz BCG usam o universo completo. O DEMATEL e o WSM usam somente as {qualification['family_count']} famílias da Classe A qualificadas, registradas em `src/framework/familias_qualificadas.json`.
 
 - SHA-256 da base: `{base['sha256']}`.
 - Regra Apriori: suporte mínimo 5%; confiança mínima 30%; {DATA['association_rules']} regras nos {base['records']} registros.
@@ -226,15 +216,15 @@ As matrizes foram montadas a partir dos julgamentos numéricos do respondente, c
 |---|---:|---|
 {weight_rows}
 
-O bloco 2×2 de aderência tem RC zero por construção; isso não é descrito como consistência perfeita do respondente. A disponibilidade permanece com nota 9 em todos os quatro tipos, peso de 18,53%, e contribuição constante para as 83 famílias.
+O bloco 2×2 de aderência tem RC zero por construção; isso não é descrito como consistência perfeita do respondente. A disponibilidade permanece com nota 9 em todos os quatro tipos, peso de 18,53%, e contribuição constante para as {qualification['family_count']} famílias.
 
 ## 3. DEMATEL positivo
 
-As regras Apriori são obtidas dos 200 registros. Para cada par de famílias da coorte, aplicam-se as regras cujos antecedentes e consequentes ligam atributos distintos. O nível de lift é ponderado pela confiança. S0 usa os intervalos fixos:
+As regras Apriori são obtidas dos {base['records']} registros. Para cada par de famílias da coorte, aplicam-se as regras cujos antecedentes e consequentes ligam atributos distintos. O nível de lift é ponderado pela confiança. S0 usa os intervalos fixos:
 
 {lift_rows}
 
-A matriz de entrada positiva é mantida simétrica. O cálculo não separa na matriz a direção entre antecedente e consequente; essa simetria é uma limitação metodológica declarada. A cobertura da rede positiva entre os pares das 83 famílias é {percent(positive_coverage)}.
+A matriz de entrada positiva é mantida simétrica. O cálculo não separa na matriz a direção entre antecedente e consequente; essa simetria é uma limitação metodológica declarada. A cobertura da rede positiva entre os pares das {qualification['family_count']} famílias é {percent(positive_coverage)}.
 
 S2 usa limites observados por quartis: Q1 = {br(qcuts[0],4)}, Q2 = {br(qcuts[1],4)} e Q3 = {br(qcuts[2],4)}.
 
@@ -247,7 +237,7 @@ Para cada par `i,j`:
 
 S0 discretiza os valores positivos por quartis 0,25, 0,50 e 0,75. Não aplica ponderação por volume e mantém o critério como custo, invertendo a nota antes da soma WSM. S4 testa proximidade de preço sem ponderação por volume; S5 adiciona essa ponderação, reproduzindo a configuração anterior.
 
-A cobertura negativa é {percent(negative_coverage)} dos pares avaliados nas 83 famílias.
+A cobertura negativa é {percent(negative_coverage)} dos pares avaliados nas {qualification['family_count']} famílias.
 
 ## 5. DEMATEL e WSM
 
@@ -279,8 +269,8 @@ S1 resume a faixa das 18 rodadas; as listas de entrada e saída são a união da
 
 ## 8. Outras verificações
 
-- ABC: Classe A = 83 famílias e {percent(DATA['class_abc']['A']['revenue_pct'])} do faturamento; Classe B = 60; Classe C = 50.
-- BCG adaptada: 193 famílias, cortes pelas medianas de 3 unidades e margem bruta de 10,88%.
+- ABC: Classe A = {qualification['family_count']} famílias e {percent(DATA['class_abc']['A']['revenue_pct'])} do faturamento; Classe B = {DATA['class_abc']['B']['families']}; Classe C = {DATA['class_abc']['C']['families']}.
+- BCG adaptada: {DATA['family_count_total']} famílias, cortes pelas medianas de {br(DATA['bcg_adapted']['median_volume_units'], 0)} unidades e margem bruta de {percent(DATA['bcg_adapted']['median_gross_margin_pct'])}.
 - Margens negativas: 32 famílias da Classe A; em 32 dos 33 registros associados, o custo unitário supera o preço. A base não contém auditoria que permita distinguir erro de registro de condição comercial válida.
 - G1–G9 são a referência gráfica desta rodada.
 
@@ -294,7 +284,7 @@ python3 src/framework/gerar_planilhas.py
 python3 src/framework/gerar_documentos.py
 ```
 
-A base consolidada em `data/dados_vendas.json` provém dos CSVs e dos dados fornecidos pela empresa. O pipeline usa os 200 registros para as regras e a caracterização do portfólio, e as 83 famílias qualificadas para as redes e o ranking. As planilhas exportadas contêm valores estáticos, sem fórmulas.
+A base consolidada em `data/dados_vendas.json` provém dos CSVs e dos dados fornecidos pela empresa. O pipeline usa os {base['records']} registros para as regras e a caracterização do portfólio, e as {qualification['family_count']} famílias qualificadas para as redes e o ranking. As planilhas exportadas contêm valores estáticos, sem fórmulas.
 
 O ranking é condicionado à base observada, às matrizes AHP e às decisões metodológicas. Não constitui previsão de venda nem substitui a avaliação gerencial.
 """
