@@ -1,6 +1,26 @@
 # Limitações da base: recorte temporal, registros excluídos e natureza do preço
 
-Este documento responde a três perguntas que precisam ficar explícitas na dissertação: **quais registros não entraram na análise**, **o que aconteceu com os meses e com produtos específicos** e **o que representa o campo de preçounitário da base publicada**.
+Este documento responde a três perguntas que precisam ficar explícitas na dissertação: **quais registros não entraram na análise**, **o que aconteceu com os meses e com produtos específicos** e **o que representa o campo de preço unitário da base publicada**.
+
+---
+
+## Respostas objetivas (resumo)
+
+### A) Registros descartados, meses e produtos específicos — como limitação
+
+A base publicada é um **recorte de 200 registros**, obtido de um material bruto de aproximadamente 542 linhas; cerca de 342 não foram incorporados. Os motivos registrados foram: arquivo `.xls` de leitura difícil, campos obrigatórios vazios ou inconsistentes, planilha classificada com apenas 49 linhas e valores considerados inválidos. **A lista linha a linha dos excluídos não foi preservada**, de modo que a seleção não pode ser auditada e os resultados não devem ser apresentados como censo das vendas da empresa.
+
+Quanto aos meses, **não há registro de meses inteiros descartados**. A cobertura vai de julho de 2025 a julho de 2026, com densidade irregular: 22 registros em outubro, novembro e dezembro de 2025, 10 em março de 2026 e 5 em julho de 2026 (mês parcial). Os documentos de apoio divergem entre nov/2025 e dez/2025–mar/2026, sem resolução.
+
+Como produto específico, a linha **sem classificação de família** (`0.SEM FAMILIA`, 1 unidade, R$ 244,11) foi excluída por não permitir a análise de portfólio; linhas com identificação de clientes foram removidas na anonimização. As 83 famílias da Classe A são **corte analítico** da curva ABC, não descarte. Persistem ainda 77 registros com margem negativa (−R$ 13.644,49), que exigem validação.
+
+**Limitação:** qualquer conclusão sobre sazonalidade, tendência ou representatividade é condicionada a esse recorte; a base não é um censo e não cobre doze meses completos e contínuos.
+
+### B) Preço de venda: preço efetivo ou tabela de preços
+
+`Preco_Unitario` é o **preço unitário médio de venda apurado por linha** no período, conforme a coluna "Preço médio" do relatório fornecido pela empresa. **Não é o preço efetivo de uma transação individual** — a base não contém identificador de pedido — e **não é uma tabela de preços**: existem 200 preços distintos em 200 registros, e a mesma família aparece com valores diferentes (ex.: `LT PRECISION 1.59 Trivex MA (PERTO)`: R$ 423,32 / R$ 248,19 / R$ 368,90). Não há registro de descontos, promoções, condições comerciais ou vigência de tabela.
+
+**Limitação:** os cálculos de faturamento e margem são coerentes com o preço informado, mas comparações de preço entre famílias não autorizam afirmar que uma possui preço de tabela maior ou menor que outra. Redação recomendada: **"Preço unitário médio de venda por registro, conforme fornecido/consolidado a partir dos relatórios da empresa."**
 
 ---
 

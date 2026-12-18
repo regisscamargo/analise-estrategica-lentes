@@ -297,6 +297,8 @@ O detalhamento completo — matrizes, cenários, apêndices e limitações — e
 
 ## 8. Recorte da base, meses, produtos e preço
 
+As duas respostas pedidas — **(1) registros descartados, meses e produtos específicos como limitação** e **(2) a natureza do preço de venda** — estão resumidas a seguir e detalhadas em [`docs/LIMITACOES_DADOS_E_PRECO.md`](docs/LIMITACOES_DADOS_E_PRECO.md).
+
 | Item | Resposta |
 |---|---|
 | **Registros descartados** | O material bruto reunia ~542 linhas; **200** foram mantidas e **~342 excluídas**. Motivos documentados: formato `.xls` de leitura difícil, campos obrigatórios vazios ou inconsistentes, planilha classificada com apenas 49 linhas e valores considerados inválidos. A lista dos excluídos não foi preservada — a base é um **recorte**, não um censo. |
