@@ -309,6 +309,8 @@ As duas respostas pedidas — **(1) registros descartados, meses e produtos espe
 
 ### Outras limitações
 
+- **Pendente de confirmação com a empresa:** as colunas `Tipo`, `Indice` e `Material` não concordam com os nomes das famílias além do esperado por acaso. Isso afeta as regras de associação, as redes DEMATEL e o ranking ([detalhes](docs/LIMITACOES_DADOS_E_PRECO.md#divergência-entre-atributos-e-nome-da-família)).
+
 - A base não contém identificador de pedido; as regras de associação medem coocorrência de atributos no registro, não compras agrupadas.
 - A matriz DEMATEL positiva é simétrica e não distingue a direção antecedente → consequente na entrada.
 - Julgamentos AHP vieram de um único respondente; os pesos descrevem suas escolhas e não são universais.

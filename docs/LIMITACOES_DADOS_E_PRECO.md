@@ -118,3 +118,25 @@ Faturamento e margem são internamente coerentes com o preço informado, portant
 Ao descrever a base na dissertação, usar a redação:
 
 > A base analisada é um recorte de 200 registros consolidados a partir de relatórios de vendas fornecidos pela empresa, com cobertura temporal irregular entre julho de 2025 e julho de 2026. Registros sem classificação de família e campos inconsistentes foram excluídos no tratamento original; a lista dos excluídos não foi preservada. O campo de preço unitário corresponde ao preço médio de venda apurado por linha no período, e não a um preço de tabela ou a uma transação individual identificada.
+
+---
+
+## Divergência entre atributos e nome da família
+
+**Situação:** pendente de confirmação com a empresa. Os dados não foram alterados.
+
+O nome de cada família cita um material e um índice de refração. Eles foram comparados com as colunas `Material` e `Indice` dos 200 registros:
+
+| Verificação | Resultado |
+|---|---|
+| `Material` igual ao material do nome | 45 de 200 (22,5%); esperado por acaso: 19,7% |
+| `Indice` igual ao índice do nome | 38 de 200 (19,0%); esperado por acaso: 16,7% |
+| Famílias com mais de um registro e atributos idênticos entre eles | 0 de 6 |
+| Famílias de prefixo `BF` registradas como `BIFOCAL` (supondo que `BF` signifique bifocal) | 6 de 19 |
+
+A concordância próxima do acaso indica que essas colunas podem não descrever o produto citado no nome. O nome não permite verificar `Revestimento`.
+
+**Efeito medido:** em uma simulação, `Material` e `Indice` foram substituídos pelos valores do nome, sem alterar a base publicada. Em relação ao cenário S0, a primeira colocada muda, apenas 5 famílias permanecem no top 10 (10 no top 20) e 82 das 83 mudam de posição (média de 22,6; máximo de 59). As regras de associação passam de 21 para 23.
+
+**Consequência:** até que a empresa confirme os atributos, as regras de associação, as redes DEMATEL, o ranking WSM e as análises por tipo, material e índice devem ser tratados como provisórios. Faturamento, margem, volume e curva ABC por família não dependem dessas colunas.
+
