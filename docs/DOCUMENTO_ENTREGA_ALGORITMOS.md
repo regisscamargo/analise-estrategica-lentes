@@ -63,25 +63,24 @@ Os 200 registros consolidados em `data/dados_vendas.json` (e sua equivalente tab
 
 ## 3. Códigos da pesquisa
 
-Os scripts estão em `src/`. Todos leem a base em `data/dados_vendas.json` por padrão e podem receber um caminho alternativo pela variável de ambiente `DADOS_VENDAS`.
+Os códigos formam o pacote `src/lentes/`, instalado com `pip install -e .` e executado com `lentes <comando>` (ou `python -m lentes <comando>`). A base padrão é `data/dados_vendas.json`; um caminho alternativo pode ser passado pela variável de ambiente `DADOS_VENDAS`.
 
-| Script | Função | Saída principal |
+| Comando | Função | Saída principal |
 |---|---|---|
-| `src/analise_vendas.py` | Rankings, resumos por tipo/material e relatório textual | `resultados/relatorio_vendas.md` |
-| `src/analise_avancada.py` | Filtros por período, sazonalidade e matriz BCG | console |
-| `src/analise_atributos.py` | Cruzamentos de atributos, curva ABC e resumo executivo | `resultados/analise_atributos/` |
-| `src/mineracao_regras.py` | Regras de associação (Apriori) | console |
-| `src/visualizacao_graficos.py` | Gráficos executivos | `resultados/graficos/` |
-| `src/painel_decisao.py` | Classificação das famílias em ações estratégicas | `resultados/graficos_decisao/` |
-| `src/resumo_dados.py` | Resumo da base tabular | console |
-| `src/framework/framework_ahp_dematel_wsm.py` | AHP, DEMATEL e WSM | funções reutilizadas pelo pipeline |
-| `src/framework/gerar_entrega.py` | Recalcula S0–S8, tabelas e figuras | `resultados/framework/` |
-| `src/framework/gerar_planilhas.py` | Exporta as três planilhas de resultados | `resultados/framework/*.xlsx` |
-| `src/framework/gerar_documentos.py` | Atualiza os relatórios em Markdown | `docs/` |
+| `lentes descritiva` | Rankings, resumos por tipo/material e relatório textual | `resultados/relatorio_vendas.md` |
+| `lentes avancada` | Filtros por período, sazonalidade e matriz BCG | console |
+| `lentes atributos` | Cruzamentos de atributos, curva ABC e resumo executivo | `resultados/analise_atributos/` |
+| `lentes regras` | Regras de associação (Apriori) | console |
+| `lentes graficos` | Gráficos executivos | `resultados/graficos/` |
+| `lentes painel` | Classificação das famílias em ações estratégicas | `resultados/graficos_decisao/` |
+| `lentes resumo` | Resumo da base tabular | console |
+| `lentes framework` | AHP, DEMATEL e WSM: S0–S8, tabelas e figuras | `resultados/framework/` |
+| `lentes planilhas` | Exporta as três planilhas de resultados | `resultados/framework/*.xlsx` |
+| `lentes relatorios` | Atualiza os relatórios em Markdown | `docs/` |
 
 ### 3.1 Análise descritiva
 
-`analise_vendas.py` agrega os registros por família e calcula:
+`analises/descritiva.py` agrega os registros por família e calcula:
 
 - top 10 por quantidade, margem total e valor de vendas;
 - resumo por tipo de lente e por material;
@@ -89,7 +88,7 @@ Os scripts estão em `src/`. Todos leem a base em `data/dados_vendas.json` por p
 
 ### 3.2 Análise avançada e matriz BCG
 
-`analise_avancada.py` permite filtrar por período, família, tipo e material, examina a sazonalidade por dia da semana e classifica cada família segundo a matriz BCG adaptada:
+`analises/avancada.py` permite filtrar por período, família, tipo e material, examina a sazonalidade por dia da semana e classifica cada família segundo a matriz BCG adaptada:
 
 ```
 volume >= mediana  E  margem >= mediana  -> ESTRELA
@@ -100,22 +99,22 @@ volume <  mediana  E  margem <  mediana  -> ABACAXI
 
 ### 3.3 Análise de atributos
 
-`analise_atributos.py` cruza Tipo × Material × Revestimento, calcula a curva ABC e produz heatmaps e um resumo executivo. A classificação de cada combinação considera margem e volume relativos à mediana.
+`analises/atributos.py` cruza Tipo × Material × Revestimento, calcula a curva ABC e produz heatmaps e um resumo executivo. A classificação de cada combinação considera margem e volume relativos à mediana.
 
 ### 3.4 Mineração de regras
 
-`mineracao_regras.py` aplica o algoritmo Apriori com suporte mínimo de 5% e confiança mínima de 30%. As regras descrevem a coocorrência de atributos nos registros; a base não possui identificador de pedido, portanto não representam compras agrupadas.
+`analises/regras.py` aplica o algoritmo Apriori com suporte mínimo de 5% e confiança mínima de 30%. As regras descrevem a coocorrência de atributos nos registros; a base não possui identificador de pedido, portanto não representam compras agrupadas.
 
 ### 3.5 Framework AHP + DEMATEL + WSM
 
-O pipeline em `src/framework/` segue quatro etapas:
+O pipeline em `src/lentes/framework/` segue quatro etapas:
 
 1. **AHP:** 13 comparações par a par, média geométrica e autovetor principal para os nove critérios.
 2. **DEMATEL positivo:** relações de coocorrência medidas pelo lift das regras de associação.
 3. **DEMATEL negativo:** canibalização medida por Jaccard × diferença relativa de preço.
 4. **WSM:** `F_i = Σ_j (e_ij × w_j)`, com os critérios de custo invertidos antes da soma.
 
-A unidade de análise do ranking é a coorte de 83 famílias da Classe A (`src/framework/familias_qualificadas.json`); a caracterização geral usa as 193 famílias da base. O cenário principal é S0, comparado aos cenários de sensibilidade S1–S8.
+A unidade de análise do ranking é a coorte de 83 famílias da Classe A (`data/entradas/familias_qualificadas.json`); a caracterização geral usa as 193 famílias da base. O cenário principal é S0, comparado aos cenários de sensibilidade S1–S8.
 
 ---
 
@@ -178,12 +177,14 @@ O detalhamento dos pesos AHP, das matrizes DEMATEL, dos cenários e das figuras 
 ## 5. Estrutura do repositório
 
 ```
-jana/
+analise-estrategica-lentes/
 ├── data/                  # base consolidada e coorte Classe A
-├── src/                   # códigos de análise
+├── src/lentes/            # pacote de análise
 │   └── framework/         # AHP + DEMATEL + WSM
+├── tests/                 # testes automatizados
 ├── resultados/            # gráficos, tabelas e JSON de resultados
 ├── docs/                  # relatórios e documentação de apoio
+├── pyproject.toml
 ├── requirements.txt
 └── README.md
 ```
@@ -195,19 +196,19 @@ jana/
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -e .
 
-python3 src/analise_vendas.py
-python3 src/analise_atributos.py
-python3 src/visualizacao_graficos.py
-python3 src/painel_decisao.py
+lentes descritiva
+lentes atributos
+lentes graficos
+lentes painel
 
-python3 src/framework/gerar_entrega.py
-python3 src/framework/gerar_planilhas.py
-python3 src/framework/gerar_documentos.py
+lentes framework
+lentes planilhas
+lentes relatorios
 ```
 
-Os arquivos de entrada do framework (julgamentos AHP, notas e coorte) já estão em `src/framework/`.
+Os arquivos de entrada do framework (julgamentos AHP, notas e coorte) já estão em `data/entradas/`.
 
 ---
 

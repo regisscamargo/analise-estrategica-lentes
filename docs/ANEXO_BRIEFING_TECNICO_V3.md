@@ -145,7 +145,7 @@ Manter o critério e reportar o comportamento. A nota é constante nos quatro ti
 
 ## 7. Estrutura de dados
 
-Os arquivos `entradas_julgamentos_ahp.json` e `entradas_notas_painel.json` nesta pasta contêm os dados estruturados prontos para execução. As notas de exigência técnica são propagadas por tipo de lente, sem cruzamento com índice.
+Os arquivos `entradas_julgamentos_ahp.json` e `entradas_notas_painel.json`, em `data/entradas/`, contêm os dados estruturados prontos para execução. As notas de exigência técnica são propagadas por tipo de lente, sem cruzamento com índice.
 
 ## 8. Saídas esperadas
 

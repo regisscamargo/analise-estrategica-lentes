@@ -12,7 +12,7 @@ O estudo organiza informações de vendas e julgamentos numéricos do respondent
 
 - Os 200 registros da base dão origem às regras de associação e aos agregados do portfólio.
 - O portfólio completo contém 193 famílias distintas. A curva ABC e a caracterização geral usam esse universo, conforme o briefing.
-- O DEMATEL e o WSM classificam as mesmas 83 famílias da Classe A qualificadas, registradas em `src/framework/familias_qualificadas.json`.
+- O DEMATEL e o WSM classificam as mesmas 83 famílias da Classe A qualificadas, registradas em `data/entradas/familias_qualificadas.json`.
 - A base não contém identificador de pedido. Portanto, não permite contar pedidos nem distinguir pedidos com vários produtos. As regras representam coocorrência de atributos em um registro, não compras agrupadas por pedido.
 
 ## Como o ranking é calculado

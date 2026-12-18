@@ -8,7 +8,7 @@
 
 ## 1. Escopo e proveniência
 
-A execução usa a base de vendas fornecida pela empresa, com 200 registros (2025-07-08 a 2026-07-08) e 193 famílias distintas. A caracterização geral ABC e a adaptação da matriz BCG usam o universo completo. O DEMATEL e o WSM usam somente as 83 famílias da Classe A qualificadas, registradas em `src/framework/familias_qualificadas.json`.
+A execução usa a base de vendas fornecida pela empresa, com 200 registros (2025-07-08 a 2026-07-08) e 193 famílias distintas. A caracterização geral ABC e a adaptação da matriz BCG usam o universo completo. O DEMATEL e o WSM usam somente as 83 famílias da Classe A qualificadas, registradas em `data/entradas/familias_qualificadas.json`.
 
 - SHA-256 da base: `9851abec0506e870082a5479a6bdef7463360909b1c18e4738c0caed94108c0b`.
 - Regra Apriori: suporte mínimo 5%; confiança mínima 30%; 21 regras nos 200 registros.
@@ -121,9 +121,9 @@ S1 resume a faixa das 18 rodadas; as listas de entrada e saída são a união da
 Na raiz do repositório, com Python 3.12 e as dependências listadas em `requirements.txt`:
 
 ```bash
-python3 src/framework/gerar_entrega.py
-python3 src/framework/gerar_planilhas.py
-python3 src/framework/gerar_documentos.py
+python -m lentes framework
+python -m lentes planilhas
+python -m lentes relatorios
 ```
 
 A base consolidada em `data/dados_vendas.json` provém dos CSVs e dos dados fornecidos pela empresa. O pipeline usa os 200 registros para as regras e a caracterização do portfólio, e as 83 famílias qualificadas para as redes e o ranking. As planilhas exportadas contêm valores estáticos, sem fórmulas.

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "analise-estrategica-lentes"
+version = "1.0.0"
+description = "Priorização de portfólio de lentes oftálmicas com AHP, DEMATEL e WSM."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "Apache-2.0" }
+dependencies = ["numpy==2.5.4", "pandas==3.1.0", "matplotlib==3.11.2", "openpyxl==3.1.5"]
+
+[project.scripts]
+lentes = "lentes.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]

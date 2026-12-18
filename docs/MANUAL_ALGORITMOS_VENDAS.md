@@ -14,17 +14,17 @@ Cada linha registra uma família de lente, seus atributos técnicos (tipo, índi
 
 ## 2. O que cada programa faz
 
-| Programa | Em palavras simples |
+| Comando | Em palavras simples |
 |---|---|
-| `src/analise_vendas.py` | Resume as vendas: quais famílias venderam mais, quais tiveram maior margem e como cada tipo e material se comportou. |
-| `src/analise_avancada.py` | Permite olhar só um período, tipo ou material, ver a sazonalidade e classificar as famílias na matriz BCG. |
-| `src/analise_atributos.py` | Cruza tipo, material e revestimento para mostrar quais combinações são mais rentáveis. |
-| `src/mineracao_regras.py` | Encontra atributos que aparecem juntos com frequência nos registros. |
-| `src/visualizacao_graficos.py` | Transforma os números em gráficos para apresentação. |
-| `src/painel_decisao.py` | Sugere ações: investir, vender mais, melhorar margem ou descontinuar. |
-| `src/framework/gerar_entrega.py` | Recalcula o ranking que combina nove critérios e gera tabelas e figuras. |
-| `src/framework/gerar_planilhas.py` | Exporta as planilhas com os resultados. |
-| `src/framework/gerar_documentos.py` | Atualiza os relatórios em Markdown. |
+| `lentes descritiva` | Resume as vendas: quais famílias venderam mais, quais tiveram maior margem e como cada tipo e material se comportou. |
+| `lentes avancada` | Permite olhar só um período, tipo ou material, ver a sazonalidade e classificar as famílias na matriz BCG. |
+| `lentes atributos` | Cruza tipo, material e revestimento para mostrar quais combinações são mais rentáveis. |
+| `lentes regras` | Encontra atributos que aparecem juntos com frequência nos registros. |
+| `lentes graficos` | Transforma os números em gráficos para apresentação. |
+| `lentes painel` | Sugere ações: investir, vender mais, melhorar margem ou descontinuar. |
+| `lentes framework` | Recalcula o ranking que combina nove critérios e gera tabelas e figuras. |
+| `lentes planilhas` | Exporta as planilhas com os resultados. |
+| `lentes relatorios` | Atualiza os relatórios em Markdown. |
 
 ---
 
@@ -76,15 +76,16 @@ Na raiz do repositório:
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -e .
 
-python3 src/analise_vendas.py
-python3 src/analise_atributos.py
-python3 src/visualizacao_graficos.py
-python3 src/painel_decisao.py
-python3 src/framework/gerar_entrega.py
-python3 src/framework/gerar_planilhas.py
-python3 src/framework/gerar_documentos.py
+lentes descritiva
+lentes atributos
+lentes graficos
+lentes painel
+
+lentes framework
+lentes planilhas
+lentes relatorios
 ```
 
 Os gráficos e tabelas são gravados em `resultados/`.

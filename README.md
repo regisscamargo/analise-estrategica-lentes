@@ -74,21 +74,21 @@ A base publicada é o **insumo oficial** da pesquisa. O repositório não inclui
 
 | Decisão | O que foi feito | Motivo e efeito |
 |---|---|---|
-| **Base única de entrada** | Todos os scripts leem `data/dados_vendas.json`; um caminho alternativo pode ser passado por `DADOS_VENDAS` | Elimina divergência entre cópias e torna a reprodução determinística |
-| **Somente código usado na pesquisa** | Publicados os scripts de análise, o framework e seus arquivos de entrada; sem rotinas de construção da base | O repositório reflete exatamente o que produziu os resultados |
+| **Base única de entrada** | Todos os comandos leem `data/dados_vendas.json`; um caminho alternativo pode ser passado por `DADOS_VENDAS` | Elimina divergência entre cópias e torna a reprodução determinística |
+| **Somente código usado na pesquisa** | Publicados os módulos de análise, o framework e seus arquivos de entrada; sem rotinas de construção da base | O repositório reflete exatamente o que produziu os resultados |
 | **Anonimização** | Identificadores de clientes e unidades comerciais removidos; apenas atributos de produto permanecem | Permite publicação sem exposição de dados sensíveis |
-| **Separação de responsabilidades** | `data/` (insumo), `src/` (código), `resultados/` (saídas), `docs/` (relatórios) | Facilita auditoria e reexecução sem misturar artefatos |
-| **Planilhas reproduzíveis** | Exportação em Python com `openpyxl`, sem dependência de ferramenta proprietária | Qualquer pessoa com `requirements.txt` refaz as três planilhas |
+| **Separação de responsabilidades** | `data/` (insumo), `src/lentes/` (código), `tests/` (testes), `resultados/` (saídas), `docs/` (relatórios) | Facilita auditoria e reexecução sem misturar artefatos |
+| **Planilhas reproduzíveis** | Exportação em Python com `openpyxl`, sem dependência de ferramenta proprietária | Qualquer pessoa com `pip install -e .` refaz as três planilhas |
 | **Valores estáticos nas planilhas** | Sem fórmulas: cada célula contém o valor calculado | Evita resultados divergentes por reconfiguração de planilha eletrônica |
 | **Relatórios em Markdown** | Documentos versionados em `docs/`; PDFs mantidos apenas para as figuras G1–G9 | Texto revisável via Git; figuras prontas para publicação |
-| **Versionamento de dependências** | `requirements.txt` com versões fixadas das quatro bibliotecas usadas | Ambiente reproduzível |
+| **Versionamento de dependências** | `requirements.txt` e `pyproject.toml` com versões fixadas das quatro bibliotecas usadas | Ambiente reproduzível |
 
 ### 3.2 Decisões metodológicas
 
 | Etapa | Decisão | Parâmetros e efeito |
 |---|---|---|
 | **Universo da caracterização** | ABC, BCG e estatística descritiva usam as 193 famílias e os 200 registros | Retrata o portfólio completo |
-| **Coorte do ranking** | DEMATEL e WSM usam as 83 famílias da Classe A listadas em `src/framework/familias_qualificadas.json` | Mantém a unidade de análise do framework comparável à qualificação original |
+| **Coorte do ranking** | DEMATEL e WSM usam as 83 famílias da Classe A listadas em `data/entradas/familias_qualificadas.json` | Mantém a unidade de análise do framework comparável à qualificação original |
 | **Curva ABC** | Cortes em 80% e 95% de faturamento acumulado | A: 83 famílias (79,95%); B: 60 (15,04%); C: 50 (5,01%) |
 | **Matriz BCG adaptada** | Medianas da coorte: volume = 3 unidades e margem bruta = 10,88%; "alto" = maior ou igual à mediana | Cada família cai em um dos quatro quadrantes |
 | **Regras de associação** | Apriori com suporte mínimo 5% e confiança mínima 30% | 21 regras; medem **coocorrência de atributos no registro**, não compras agrupadas |
@@ -107,57 +107,52 @@ A base publicada é o **insumo oficial** da pesquisa. O repositório não inclui
 ```text
 analise-estrategica-lentes/
 ├── README.md                 # visão geral, decisões e reprodução
-├── LICENSE                   # Apache License 2.0
-├── NOTICE                    # aviso de copyright e proveniência
+├── CHANGELOG.md              # histórico de mudanças
+├── CITATION.cff              # metadados de citação
+├── LICENSE · NOTICE          # licença, copyright e proveniência
+├── pyproject.toml            # pacote instalável e comando `lentes`
 ├── requirements.txt          # dependências com versões fixadas
-├── .gitignore
 ├── data/                     # insumo anonimizado
 │   ├── dados_vendas.json     # base completa (200 registros)
 │   ├── dados_vendas.csv      # base completa em formato tabular
 │   ├── classe_a_familias.csv # 83 famílias agregadas
-│   └── classe_a_registros.csv# 88 registros detalhados da Classe A
-├── src/                      # códigos da pesquisa
-│   ├── analise_vendas.py     # resumo descritivo e relatório
-│   ├── analise_avancada.py   # filtros, sazonalidade e BCG
-│   ├── analise_atributos.py  # cruzamentos e curva ABC
-│   ├── mineracao_regras.py   # Apriori
-│   ├── visualizacao_graficos.py
-│   ├── painel_decisao.py     # ações estratégicas por família
-│   ├── resumo_dados.py       # inspeção da base tabular
-│   └── framework/
-│       ├── framework_ahp_dematel_wsm.py  # núcleo dos cálculos
-│       ├── gerar_entrega.py              # resultados, tabelas e figuras
-│       ├── gerar_planilhas.py            # exportação XLSX
-│       ├── gerar_documentos.py           # relatórios Markdown
-│       ├── figuras_capitulo4.py          # figuras G1–G9
-│       ├── entradas_julgamentos_ahp.json
-│       ├── entradas_notas_painel.json
-│       ├── familias_qualificadas.json
-│       └── tabelas_payload.json
+│   ├── classe_a_registros.csv# 88 registros detalhados da Classe A
+│   └── entradas/             # julgamentos AHP, notas do painel e coorte
+├── src/lentes/               # pacote Python
+│   ├── __main__.py           # linha de comando
+│   ├── comum/                # caminhos, leitura da base e formatação
+│   ├── analises/             # descritiva, avançada, atributos, regras,
+│   │                         # gráficos, painel e resumo
+│   └── framework/            # AHP + DEMATEL + WSM
+│       ├── entrega.py          # pipeline principal
+│       ├── cenarios.py         # cenários S0–S8 e sensibilidade
+│       ├── parametros.py       # decisões metodológicas
+│       ├── ahp.py              # pesos e consistência
+│       ├── apriori.py          # regras de associação
+│       ├── dematel.py          # redes de interdependência
+│       ├── wsm.py              # nota final
+│       ├── produtos.py         # agregação por família
+│       ├── resultado.py        # JSON de resultados
+│       ├── tabelas.py          # tabelas e apêndices
+│       ├── textos.py           # textos da rodada
+│       ├── figuras.py          # figuras G1–G9
+│       ├── planilhas.py        # exportação XLSX
+│       └── relatorios.py       # relatórios Markdown
+├── tests/                    # testes automatizados
 ├── resultados/
 │   ├── relatorio_vendas.md
-│   ├── graficos/                 # 10 figuras executivas
-│   ├── graficos/analise_vendas/  # 6 figuras descritivas
-│   ├── graficos_decisao/         # 9 figuras de decisão
-│   ├── analise_atributos/        # 10 cruzamentos e heatmaps
+│   ├── graficos/             # 10 figuras executivas
+│   │   └── analise_vendas/   # 6 figuras descritivas
+│   ├── graficos_decisao/     # 9 figuras de decisão
+│   ├── analise_atributos/    # 10 cruzamentos e heatmaps
 │   └── framework/
 │       ├── resultado_framework.json
+│       ├── tabelas_payload.json
 │       ├── numeros_da_rodada.md
 │       ├── legendas_figuras.md
-│       ├── figuras/              # G1–G9 em PNG e PDF
-│       └── *.xlsx                # 3 planilhas rastreáveis
-└── docs/                     # relatórios e apoio metodológico
-    ├── RELATORIO_TECNICO_AHP_DEMATEL_WSM.md
-    ├── GUIA_NAO_TECNICO_DO_PROCESSO.md
-    ├── DOCUMENTO_ENTREGA_ALGORITMOS.md
-    ├── MANUAL_ALGORITMOS_VENDAS.md
-    ├── LIMITACOES_DADOS_E_PRECO.md
-    ├── INFO_PARA_FORMS_AHP.md
-    ├── METODOLOGIA_TECNICA.md
-    ├── ATRIBUTOS_LENTES_OCULOS.md
-    ├── PALAVRAS_CHAVE_BUSCA_BIBLIOGRAFICA.md
-    ├── RESPOSTAS_BRIEFING.md
-    └── ANEXO_BRIEFING_TECNICO_V3.md
+│       ├── figuras/          # G1–G9 em PNG e PDF
+│       └── *.xlsx            # 3 planilhas rastreáveis
+└── docs/                     # relatórios e apoio metodológico (índice em docs/README.md)
 ```
 
 ---
@@ -209,54 +204,53 @@ Requer **Python 3.12 ou superior**. Validado com Python 3.14.6, NumPy 2.5.4, pan
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -e .
 ```
 
-### Análises descritivas e gráficos
+A instalação traz as versões fixadas (as mesmas de `requirements.txt`) e o comando `lentes`, equivalente a `python -m lentes`.
 
 ```bash
-python3 src/analise_vendas.py
-python3 src/analise_avancada.py
-python3 src/analise_atributos.py
-python3 src/mineracao_regras.py
-python3 src/visualizacao_graficos.py
-python3 src/painel_decisao.py
-python3 src/resumo_dados.py
+lentes <comando>      # ou: python -m lentes <comando>
+lentes tudo           # executa todos, na ordem da tabela
 ```
 
-Para usar outra base, defina `DADOS_VENDAS`:
+| Comando | O que faz |
+|---|---|
+| `descritiva` | Resumo descritivo, relatório e gráficos |
+| `avancada` | Relatório executivo, sazonalidade e BCG |
+| `atributos` | Cruzamentos de atributos e curva ABC |
+| `regras` | Regras de associação (Apriori) |
+| `graficos` | Gráficos executivos |
+| `painel` | Painel de decisão por família |
+| `resumo` | Inspeção da base tabular |
+| `framework` | AHP + DEMATEL + WSM: recalcula S0 e S1–S8, tabelas e figuras |
+| `planilhas` | Três planilhas XLSX (executar após `framework`) |
+| `relatorios` | Dois relatórios Markdown em `docs/` (executar após `framework`) |
+
+| Variável de ambiente | Efeito | Padrão |
+|---|---|---|
+| `DADOS_VENDAS` | Base de vendas alternativa (JSON) | `data/dados_vendas.json` |
+| `LENTES_SAIDA` | Pasta que recebe `resultados/` e `docs/` | raiz do repositório |
 
 ```bash
-DADOS_VENDAS=/caminho/para/outra_base.json python3 src/analise_vendas.py
+DADOS_VENDAS=/caminho/para/outra_base.json LENTES_SAIDA=/tmp/saida lentes descritiva
 ```
 
-### Framework AHP + DEMATEL + WSM
+Os julgamentos AHP, as notas do painel e a coorte de 83 famílias estão em `data/entradas/`.
 
-Executar nesta ordem:
+### Testes
 
 ```bash
-python3 src/framework/gerar_entrega.py     # resultados, tabelas e figuras
-python3 src/framework/gerar_planilhas.py   # planilhas XLSX
-python3 src/framework/gerar_documentos.py  # relatórios Markdown
+python -m unittest discover -s tests
 ```
-
-`gerar_entrega.py` recalcula S0 e os cenários S1–S8 e reescreve `resultados/framework/`. `gerar_planilhas.py` consome `src/framework/tabelas_payload.json` e grava as três planilhas. `gerar_documentos.py` atualiza os dois relatórios em `docs/`. Os julgamentos AHP, as notas do painel e a coorte de 83 famílias já estão em `src/framework/`.
 
 ---
 
 ## 7. Resultados principais
 
-### 7.1 Portfólio
+Os totais do portfólio estão na [seção 2](#2-proveniência-dos-dados).
 
-| Métrica | Valor |
-|---|---:|
-| Registros | 200 |
-| Famílias | 193 |
-| Unidades | 822 |
-| Faturamento | R$ 270.088,32 |
-| Margem | R$ 33.196,72 (12,30%) |
-
-### 7.2 Curva ABC
+### 7.1 Curva ABC
 
 | Classe | Famílias | Faturamento | Participação |
 |---|---:|---:|---:|
@@ -264,7 +258,7 @@ python3 src/framework/gerar_documentos.py  # relatórios Markdown
 | B | 60 | R$ 40.616,37 | 15,04% |
 | C | 50 | R$ 13.542,72 | 5,01% |
 
-### 7.3 Pesos AHP do cenário S0
+### 7.2 Pesos AHP do cenário S0
 
 | Critério | Peso | Sentido |
 |---|---:|---|
@@ -278,7 +272,7 @@ python3 src/framework/gerar_documentos.py  # relatórios Markdown
 | Dependência de fornecedor | 1,02% | custo |
 | Exigência técnica da surfaçagem | 1,02% | benefício |
 
-### 7.4 Ranking e sensibilidade
+### 7.3 Ranking e sensibilidade
 
 | Indicador | Valor |
 |---|---:|
@@ -320,23 +314,11 @@ As duas respostas pedidas — **(1) registros descartados, meses e produtos espe
 - Julgamentos AHP vieram de um único respondente; os pesos descrevem suas escolhas e não são universais.
 - O ranking é uma prioridade relativa condicionada aos dados e aos julgamentos; não é previsão de vendas nem substitui a avaliação gerencial.
 
-Detalhamento completo em [`docs/LIMITACOES_DADOS_E_PRECO.md`](docs/LIMITACOES_DADOS_E_PRECO.md).
-
 ---
 
 ## 9. Documentação complementar
 
-| Documento | Conteúdo |
-|---|---|
-| [`docs/RELATORIO_TECNICO_AHP_DEMATEL_WSM.md`](docs/RELATORIO_TECNICO_AHP_DEMATEL_WSM.md) | Matrizes, pesos, cenários e verificações do framework |
-| [`docs/GUIA_NAO_TECNICO_DO_PROCESSO.md`](docs/GUIA_NAO_TECNICO_DO_PROCESSO.md) | Explicação do método em linguagem acessível |
-| [`docs/DOCUMENTO_ENTREGA_ALGORITMOS.md`](docs/DOCUMENTO_ENTREGA_ALGORITMOS.md) | Relatório metodológico completo da análise de portfólio |
-| [`docs/MANUAL_ALGORITMOS_VENDAS.md`](docs/MANUAL_ALGORITMOS_VENDAS.md) | Guia prático e glossário |
-| [`docs/LIMITACOES_DADOS_E_PRECO.md`](docs/LIMITACOES_DADOS_E_PRECO.md) | Descartes, cobertura mensal, produtos excluídos e natureza do preço |
-| [`docs/METODOLOGIA_TECNICA.md`](docs/METODOLOGIA_TECNICA.md) | Fundamentação teórica da análise exploratória e do portfólio |
-| [`docs/INFO_PARA_FORMS_AHP.md`](docs/INFO_PARA_FORMS_AHP.md) | Subsídios para o formulário de comparações par a par |
-| [`docs/RESPOSTAS_BRIEFING.md`](docs/RESPOSTAS_BRIEFING.md) · [`docs/ANEXO_BRIEFING_TECNICO_V3.md`](docs/ANEXO_BRIEFING_TECNICO_V3.md) | Respostas e decisões do briefing metodológico |
-| [`docs/ATRIBUTOS_LENTES_OCULOS.md`](docs/ATRIBUTOS_LENTES_OCULOS.md) · [`docs/PALAVRAS_CHAVE_BUSCA_BIBLIOGRAFICA.md`](docs/PALAVRAS_CHAVE_BUSCA_BIBLIOGRAFICA.md) | Apoio conceitual e busca bibliográfica |
+O índice completo está em [`docs/README.md`](docs/README.md). Pontos de entrada: o [relatório técnico](docs/RELATORIO_TECNICO_AHP_DEMATEL_WSM.md), o [guia não técnico](docs/GUIA_NAO_TECNICO_DO_PROCESSO.md) e as [limitações dos dados e do preço](docs/LIMITACOES_DADOS_E_PRECO.md). O histórico de mudanças está em [`CHANGELOG.md`](CHANGELOG.md).
 
 ---
 

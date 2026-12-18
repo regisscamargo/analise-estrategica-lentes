@@ -1,93 +1,101 @@
 # Relatório descritivo de vendas
 
 ```text
-======================================================================
-RELATÓRIO DE ANÁLISE DE VENDAS - LENTES DE ÓCULOS
-======================================================================
 
-### RESUMO GERAL ###
-Total de vendas: 822 unidades
-Valor total: R$ 270,088.32
-Margem total: R$ 33,196.72 (12.3%)
+════════════════════════════════════════════════════════════════════════════════
+  RELATÓRIO DE ANÁLISE DE VENDAS — LENTES OFTÁLMICAS
+════════════════════════════════════════════════════════════════════════════════
 
-### TOP 10 FAMÍLIAS POR QUANTIDADE VENDIDA ###
- 1. BVS PRECISION DIG 1.50 Trivex MA (INT)        |  36 un
- 2. LT PRECISION 1.59 Trivex MA (PERTO)           |  27 un
- 3. LT PRECISION 1.74 Trivex ROXO (PERTO)         |  20 un
- 4. BF ULTEX 1.60 CR-39 CZ (INT)                  |  18 un
- 5. BF ULTEX 1.50 ULTRAVEX VERDE (INT)            |  13 un
- 6. BF ULTEX 1.74 ULTRAVEX ROXO (PERTO)           |  13 un
- 7. BVS PRECISION DIG 1.56 POLI ROXO (INT)        |  13 un
- 8. BVS PRECISION HD 1.60 Trivex ROXO (INT)       |  13 un
- 9. MF PRECISION DIGITAL 1.67 POLI VERDE (LONGE)  |  13 un
-10. BF ULTEX 1.60 CR-39 ROXO (LONGE)              |  12 un
+▸ Resumo geral
+────────────────────────────────────────────────────────────────────────────────
+  Unidades vendidas : 822
+  Faturamento       : R$ 270.088,32
+  Margem            : R$ 33.196,72 (12,3%)
 
-### TOP 10 FAMÍLIAS POR MARGEM TOTAL ###
- 1. LT PRECISION 1.59 Trivex MA (PERTO) | Margem: R$  3243.76 | 1.2%
- 2. MF PRECISION DIGITAL 1.67 ULTRAVEX  | Margem: R$  2861.65 | 2.6%
- 3. BVS PRECISION DIG 1.50 Trivex MA (I | Margem: R$  2027.16 | 0.6%
- 4. MF PRECISION EASY 1.67 CR-39 (LONGE | Margem: R$  1913.45 | 1.7%
- 5. MF PRECISION DUO HD 1.59 Trivex (PE | Margem: R$  1823.03 | 1.7%
- 6. MF PRECISION DIGITAL 1.50 POLI (INT | Margem: R$  1793.00 | 1.8%
- 7. MF PRECISION HD 1.67 Trivex ROXO (I | Margem: R$  1666.35 | 1.9%
- 8. BF ULTEX 1.50 ULTRAVEX VERDE (INT)  | Margem: R$  1664.84 | 1.3%
- 9. MF PRECISION DUO MAX 1.74 POLI (PER | Margem: R$  1544.48 | 1.9%
-10. MF PRECISION DUO MAX 1.74 POLI (INT | Margem: R$  1157.85 | 2.3%
+▸ Top 10 famílias por quantidade vendida
+────────────────────────────────────────────────────────────────────────────────
+   1. BVS PRECISION DIG 1.50 Trivex MA (INT)               36 un
+   2. LT PRECISION 1.59 Trivex MA (PERTO)                  27 un
+   3. LT PRECISION 1.74 Trivex ROXO (PERTO)                20 un
+   4. BF ULTEX 1.60 CR-39 CZ (INT)                         18 un
+   5. BF ULTEX 1.50 ULTRAVEX VERDE (INT)                   13 un
+   6. BF ULTEX 1.74 ULTRAVEX ROXO (PERTO)                  13 un
+   7. BVS PRECISION DIG 1.56 POLI ROXO (INT)               13 un
+   8. BVS PRECISION HD 1.60 Trivex ROXO (INT)              13 un
+   9. MF PRECISION DIGITAL 1.67 POLI VERDE (LONGE)         13 un
+  10. BF ULTEX 1.60 CR-39 ROXO (LONGE)                     12 un
 
-### TOP 10 FAMÍLIAS POR VALOR TOTAL ###
- 1. LT PRECISION 1.59 Trivex MA (PERTO) | Valor: R$  10033.53
- 2. BVS PRECISION DIG 1.50 Trivex MA (I | Valor: R$   7697.16
- 3. BF ULTEX 1.60 CR-39 CZ (INT)        | Valor: R$   7614.18
- 4. BVS PRECISION HD 1.60 Trivex ROXO ( | Valor: R$   7552.22
- 5. LT PRECISION 1.74 Trivex ROXO (PERT | Valor: R$   7533.80
- 6. LT PRECISION BLUE 1.50 CR-39 CZ (IN | Valor: R$   6004.20
- 7. MF PRECISION DUO EASY 1.60 High-Ind | Valor: R$   5921.76
- 8. MF PRECISION DIGITAL 1.67 ULTRAVEX  | Valor: R$   5745.96
- 9. MF PRECISION DUO HD 1.59 Trivex (PE | Valor: R$   5191.56
-10. LT PRECISION 1.60 ULTRAVEX (INT)    | Valor: R$   5137.68
+▸ Top 10 famílias por margem total (margem % sobre o faturamento)
+────────────────────────────────────────────────────────────────────────────────
+   1. LT PRECISION 1.59 Trivex MA (PERTO)                R$ 3.243,76    32,3%
+   2. MF PRECISION DIGITAL 1.67 ULTRAVEX CZ (PERTO)      R$ 2.861,65    49,8%
+   3. BVS PRECISION DIG 1.50 Trivex MA (INT)             R$ 2.027,16    26,3%
+   4. MF PRECISION EASY 1.67 CR-39 (LONGE)               R$ 1.913,45    48,7%
+   5. MF PRECISION DUO HD 1.59 Trivex (PERTO)            R$ 1.823,03    35,1%
+   6. MF PRECISION DIGITAL 1.50 POLI (INT)               R$ 1.793,00    37,7%
+   7. MF PRECISION HD 1.67 Trivex ROXO (INT)             R$ 1.666,35    42,6%
+   8. BF ULTEX 1.50 ULTRAVEX VERDE (INT)                 R$ 1.664,84    39,4%
+   9. MF PRECISION DUO MAX 1.74 POLI (PERTO)             R$ 1.544,48    37,9%
+  10. MF PRECISION DUO MAX 1.74 POLI (INT)               R$ 1.157,85    47,0%
 
-### ANÁLISE POR TIPO DE LENTE ###
-  PROGRESSIVA     | Qtd:  224 | Valor: R$ 113963.19 | Margem:    8.4%
-  BIFOCAL         | Qtd:  258 | Valor: R$  82970.44 | Margem:   17.4%
-  OCUPACIONAL     | Qtd:  191 | Valor: R$  41428.56 | Margem:   11.8%
-  MONOFOCAL       | Qtd:  149 | Valor: R$  31726.13 | Margem:   13.8%
+▸ Top 10 famílias por faturamento
+────────────────────────────────────────────────────────────────────────────────
+   1. LT PRECISION 1.59 Trivex MA (PERTO)                   R$ 10.033,53
+   2. BVS PRECISION DIG 1.50 Trivex MA (INT)                 R$ 7.697,16
+   3. BF ULTEX 1.60 CR-39 CZ (INT)                           R$ 7.614,18
+   4. BVS PRECISION HD 1.60 Trivex ROXO (INT)                R$ 7.552,22
+   5. LT PRECISION 1.74 Trivex ROXO (PERTO)                  R$ 7.533,80
+   6. LT PRECISION BLUE 1.50 CR-39 CZ (INT)                  R$ 6.004,20
+   7. MF PRECISION DUO EASY 1.60 High-Index CZ (PERTO)       R$ 5.921,76
+   8. MF PRECISION DIGITAL 1.67 ULTRAVEX CZ (PERTO)          R$ 5.745,96
+   9. MF PRECISION DUO HD 1.59 Trivex (PERTO)                R$ 5.191,56
+  10. LT PRECISION 1.60 ULTRAVEX (INT)                       R$ 5.137,68
 
-### ANÁLISE POR MATERIAL ###
-  High-Index   | Qtd:  208 | Valor: R$  86121.64 | Margem:    5.6%
-  ULTRAVEX     | Qtd:  224 | Valor: R$  77153.05 | Margem:   25.7%
-  POLI         | Qtd:  144 | Valor: R$  48979.22 | Margem:    6.5%
-  Trivex       | Qtd:  176 | Valor: R$  41018.94 | Margem:    8.1%
-  CR-39        | Qtd:   70 | Valor: R$  16815.47 | Margem:   12.2%
+▸ Por tipo de lente
+────────────────────────────────────────────────────────────────────────────────
+  Grupo             Unid.       Faturamento    Margem
+  PROGRESSIVA         224     R$ 113.963,19      8,4%
+  BIFOCAL             258      R$ 82.970,44     17,4%
+  OCUPACIONAL         191      R$ 41.428,56     11,8%
+  MONOFOCAL           149      R$ 31.726,13     13,8%
 
-### MATRIZ BCG ###
+▸ Por material
+────────────────────────────────────────────────────────────────────────────────
+  Grupo             Unid.       Faturamento    Margem
+  High-Index          208      R$ 86.121,64      5,6%
+  ULTRAVEX            224      R$ 77.153,05     25,7%
+  POLI                144      R$ 48.979,22      6,5%
+  Trivex              176      R$ 41.018,94      8,1%
+  CR-39                70      R$ 16.815,47     12,2%
 
-  ESTRELA (30 itens):
-    - BVS PRECISION EASY 1.59 CR-39 MA (PERTO) | Qtd:   7 | Part:   0.9%
-    - MF PRECISION DIGITAL 1.56 High-Index ROX | Qtd:   5 | Part:   0.6%
-    - MF PRECISION DUO HD 1.50 ULTRAVEX VERDE  | Qtd:   7 | Part:   0.9%
-    - MF PRECISION PLUS 1.59 High-Index (LONGE | Qtd:   8 | Part:   1.0%
-    - BF ULTEX 1.50 ULTRAVEX VERDE (INT)       | Qtd:  13 | Part:   1.6%
+▸ Matriz BCG (5 primeiras famílias de cada quadrante)
+────────────────────────────────────────────────────────────────────────────────
 
-  VACA_LEITEIRA (27 itens):
-    - BF ULTEX 1.50 High-Index MA (PERTO)      | Qtd:   9 | Part:   1.1%
-    - LT PRECISION BLUE 1.50 CR-39 CZ (INT)    | Qtd:  10 | Part:   1.2%
-    - BF ULTEX 1.60 High-Index MA (PERTO)      | Qtd:   6 | Part:   0.7%
-    - MF PRECISION DUO HD 1.74 ULTRAVEX CZ (PE | Qtd:   5 | Part:   0.6%
-    - LT PRECISION 1.56 POLI ROXO (PERTO)      | Qtd:   8 | Part:   1.0%
+  ESTRELA (30 famílias)
+    • BVS PRECISION EASY 1.59 CR-39 MA (PERTO)             7 un    0,9%
+    • MF PRECISION DIGITAL 1.56 High-Index ROXO (PERTO)    5 un    0,6%
+    • MF PRECISION DUO HD 1.50 ULTRAVEX VERDE (LONGE)      7 un    0,9%
+    • MF PRECISION PLUS 1.59 High-Index (LONGE)            8 un    1,0%
+    • BF ULTEX 1.50 ULTRAVEX VERDE (INT)                  13 un    1,6%
 
-  OPORTUNIDADE (86 itens):
-    - BVS PRECISION EASY 1.50 CR-39 (LONGE)    | Qtd:   2 | Part:   0.2%
-    - BVS PRECISION HD 1.56 CR-39 CZ (INT)     | Qtd:   4 | Part:   0.5%
-    - LT PRECISION BLUE 1.59 Trivex (LONGE)    | Qtd:   2 | Part:   0.2%
-    - LT PRECISION BLUE 1.74 Trivex ROXO (LONG | Qtd:   4 | Part:   0.5%
-    - LT PRECISION BLUE 1.56 High-Index CZ (IN | Qtd:   1 | Part:   0.1%
+  VACA LEITEIRA (27 famílias)
+    • BF ULTEX 1.50 High-Index MA (PERTO)                  9 un    1,1%
+    • LT PRECISION BLUE 1.50 CR-39 CZ (INT)               10 un    1,2%
+    • BF ULTEX 1.60 High-Index MA (PERTO)                  6 un    0,7%
+    • MF PRECISION DUO HD 1.74 ULTRAVEX CZ (PERTO)         5 un    0,6%
+    • LT PRECISION 1.56 POLI ROXO (PERTO)                  8 un    1,0%
 
-  ABACAXI (50 itens):
-    - BVS PRECISION HD 1.50 High-Index ROXO (L | Qtd:   2 | Part:   0.2%
-    - MF PRECISION EASY 1.50 Trivex VERDE (INT | Qtd:   1 | Part:   0.1%
-    - BVS PRECISION EASY 1.50 POLI CZ (LONGE)  | Qtd:   3 | Part:   0.4%
-    - MF PRECISION DUO MAX 1.56 Trivex (LONGE) | Qtd:   3 | Part:   0.4%
-    - MF PRECISION EASY 1.50 Trivex (INT)      | Qtd:   1 | Part:   0.1%
+  OPORTUNIDADE (86 famílias)
+    • BVS PRECISION EASY 1.50 CR-39 (LONGE)                2 un    0,2%
+    • BVS PRECISION HD 1.56 CR-39 CZ (INT)                 4 un    0,5%
+    • LT PRECISION BLUE 1.59 Trivex (LONGE)                2 un    0,2%
+    • LT PRECISION BLUE 1.74 Trivex ROXO (LONGE)           4 un    0,5%
+    • LT PRECISION BLUE 1.56 High-Index CZ (INT)           1 un    0,1%
 
-======================================================================
+  ABACAXI (50 famílias)
+    • BVS PRECISION HD 1.50 High-Index ROXO (LONGE)        2 un    0,2%
+    • MF PRECISION EASY 1.50 Trivex VERDE (INT)            1 un    0,1%
+    • BVS PRECISION EASY 1.50 POLI CZ (LONGE)              3 un    0,4%
+    • MF PRECISION DUO MAX 1.56 Trivex (LONGE)             3 un    0,4%
+    • MF PRECISION EASY 1.50 Trivex (INT)                  1 un    0,1%
 ```

@@ -1,15 +1,15 @@
 {
-  "workbooks": [
+  "livros": [
     {
-      "filename": "planilha_rastreavel_ahp_dematel_wsm.xlsx",
-      "sheets": [
+      "arquivo": "planilha_rastreavel_ahp_dematel_wsm.xlsx",
+      "abas": [
         {
-          "name": "Resumo",
-          "headers": [
+          "nome": "Resumo",
+          "cabecalhos": [
             "Indicador",
             "Valor S0"
           ],
-          "rows": [
+          "linhas": [
             [
               "Registros processados",
               200
@@ -91,9 +91,9 @@
               "94d6f3660d3b740703802abbb6ed741612f7cc2bad1052918a2ff4ad7867a833"
             ]
           ],
-          "note": "S0 é o cenário principal.",
-          "formats": {},
-          "rowFormats": {
+          "nota": "S0 é o cenário principal.",
+          "formatos": {},
+          "formatos_linha": {
             "3": {
               "1": "0.00"
             },
@@ -112,17 +112,18 @@
             "13": {
               "1": "0.0000"
             }
-          }
+          },
+          "secoes": []
         },
         {
-          "name": "AHP",
-          "headers": [
+          "nome": "AHP",
+          "cabecalhos": [
             "Tipo",
             "Critério/bloco",
             "Peso global (%)",
             "RC"
           ],
-          "rows": [
+          "linhas": [
             [
               "Peso global",
               "Faturamento",
@@ -220,16 +221,17 @@
               0.05593756885587942
             ]
           ],
-          "note": "Pesos derivados da matriz AHP da 3ª rodada válida; E1–E5 apresentam as matrizes completas.",
-          "formats": {
+          "nota": "Pesos derivados da matriz AHP da 3ª rodada válida; E1–E5 apresentam as matrizes completas.",
+          "formatos": {
             "2": "0.00",
             "3": "0.0000"
           },
-          "rowFormats": {}
+          "formatos_linha": {},
+          "secoes": []
         },
         {
-          "name": "DEMATEL",
-          "headers": [
+          "nome": "DEMATEL",
+          "cabecalhos": [
             "Família",
             "R positivo",
             "C positivo",
@@ -238,7 +240,7 @@
             "C negativo",
             "R + C negativo"
           ],
-          "rows": [
+          "linhas": [
             [
               "MF PRECISION DIGITAL 1.67 ULTRAVEX CZ (PERTO)",
               1.965477183379928,
@@ -987,8 +989,8 @@
               5.164572621321369
             ]
           ],
-          "note": "R = soma da linha (exercida); C = soma da coluna (recebida); R + C = proeminência.",
-          "formats": {
+          "nota": "R = soma da linha (exercida); C = soma da coluna (recebida); R + C = proeminência.",
+          "formatos": {
             "1": "0.000",
             "2": "0.000",
             "3": "0.000",
@@ -996,11 +998,12 @@
             "5": "0.000",
             "6": "0.000"
           },
-          "rowFormats": {}
+          "formatos_linha": {},
+          "secoes": []
         },
         {
-          "name": "WSM",
-          "headers": [
+          "nome": "WSM",
+          "cabecalhos": [
             "Posição WSM",
             "Família",
             "Nota: Faturamento",
@@ -1015,7 +1018,7 @@
             "Nota final F",
             "Posição ABC"
           ],
-          "rows": [
+          "linhas": [
             [
               1,
               "MF PRECISION DIGITAL 1.67 ULTRAVEX CZ (PERTO)",
@@ -2262,8 +2265,8 @@
               52
             ]
           ],
-          "note": "Soma estática de peso global × nota; esta planilha contém valores, sem fórmulas.",
-          "formats": {
+          "nota": "Soma estática de peso global × nota; esta planilha contém valores, sem fórmulas.",
+          "formatos": {
             "11": "0.000",
             "2": "0.00",
             "3": "0.00",
@@ -2275,11 +2278,12 @@
             "9": "0.00",
             "10": "0.00"
           },
-          "rowFormats": {}
+          "formatos_linha": {},
+          "secoes": []
         },
         {
-          "name": "Sensibilidade",
-          "headers": [
+          "nome": "Sensibilidade",
+          "cabecalhos": [
             "Cenário",
             "Spearman contra S0",
             "Sobreposição top 10 (%)",
@@ -2287,7 +2291,7 @@
             "Famílias que entram no top 10",
             "Famílias que saem do top 10"
           ],
-          "rows": [
+          "linhas": [
             [
               "S1 Faturamento -20%",
               0.9984677385500188,
@@ -2489,17 +2493,18 @@
               ""
             ]
           ],
-          "note": "S1 apresenta as 18 rodadas; S2–S8 são cenários únicos.",
-          "formats": {
+          "nota": "S1 apresenta as 18 rodadas; S2–S8 são cenários únicos.",
+          "formatos": {
             "1": "0.0000",
             "2": "0.00",
             "3": "0.00"
           },
-          "rowFormats": {}
+          "formatos_linha": {},
+          "secoes": []
         },
         {
-          "name": "ABC",
-          "headers": [
+          "nome": "ABC",
+          "cabecalhos": [
             "Posição",
             "Família",
             "Faturamento (R$)",
@@ -2509,7 +2514,7 @@
             "Margem bruta (R$)",
             "Margem média (%)"
           ],
-          "rows": [
+          "linhas": [
             [
               1,
               "LT PRECISION 1.59 Trivex MA (PERTO)",
@@ -4441,18 +4446,19 @@
               18.346413862771
             ]
           ],
-          "note": "193 famílias; margens agregadas divididas pelo faturamento.",
-          "formats": {
+          "nota": "193 famílias; margens agregadas divididas pelo faturamento.",
+          "formatos": {
             "2": "#,##0.00",
             "3": "0.00",
             "6": "#,##0.00",
             "7": "0.00"
           },
-          "rowFormats": {}
+          "formatos_linha": {},
+          "secoes": []
         },
         {
-          "name": "Dados e notas",
-          "headers": [
+          "nome": "Dados e notas",
+          "cabecalhos": [
             "Família",
             "Tipo",
             "Índice",
@@ -4466,7 +4472,7 @@
             "Margem (%)",
             "Data da venda"
           ],
-          "rows": [
+          "linhas": [
             [
               "BVS PRECISION EASY 1.50 CR-39 (LONGE)",
               "MONOFOCAL",
@@ -7268,23 +7274,24 @@
               "2026-06-04"
             ]
           ],
-          "note": "Registros originais. Os 17 julgamentos numéricos do respondente estão na seção adicional abaixo.",
-          "formats": {
+          "nota": "Registros originais. Os 17 julgamentos numéricos do respondente estão na seção adicional abaixo.",
+          "formatos": {
             "6": "#,##0.00",
             "7": "#,##0.00",
             "8": "#,##0.00",
             "9": "#,##0.00",
             "10": "0.00"
           },
-          "sections": [
+          "formatos_linha": {},
+          "secoes": [
             {
-              "title": "Notas do painel (17 julgamentos numéricos)",
-              "headers": [
+              "titulo": "Notas do painel (17 julgamentos numéricos)",
+              "cabecalhos": [
                 "Critério",
                 "Categoria",
                 "Nota (1 a 9)"
               ],
-              "rows": [
+              "linhas": [
                 [
                   "Fornecedor",
                   "CR-39",
@@ -7371,20 +7378,22 @@
                   9.000000000000002
                 ]
               ],
-              "formats": {
+              "formatos": {
                 "2": "0"
-              }
+              },
+              "formatos_linha": {},
+              "nota": ""
             }
           ]
         }
       ]
     },
     {
-      "filename": "tabelas_capitulo4.xlsx",
-      "sheets": [
+      "arquivo": "tabelas_capitulo4.xlsx",
+      "abas": [
         {
-          "name": "T1",
-          "headers": [
+          "nome": "T1",
+          "cabecalhos": [
             "Classe",
             "Critério de corte (% acumulado)",
             "Nº de famílias",
@@ -7394,7 +7403,7 @@
             "Margem bruta (R$)",
             "Margem média (%)"
           ],
-          "rows": [
+          "linhas": [
             [
               "A",
               "até 80,00%",
@@ -7426,18 +7435,19 @@
               9.055566385482384
             ]
           ],
-          "note": "ABC = classificação por faturamento acumulado por família. Margem média = margem bruta dividida pelo faturamento.",
-          "formats": {
+          "nota": "ABC = classificação por faturamento acumulado por família. Margem média = margem bruta dividida pelo faturamento.",
+          "formatos": {
             "3": "#,##0.00",
             "4": "0.00",
             "6": "#,##0.00",
             "7": "0.00"
           },
-          "rowFormats": {}
+          "formatos_linha": {},
+          "secoes": []
         },
         {
-          "name": "T2",
-          "headers": [
+          "nome": "T2",
+          "cabecalhos": [
             "Nº",
             "Antecedente",
             "Consequente",
@@ -7445,7 +7455,7 @@
             "Confiança (%)",
             "Lift"
           ],
-          "rows": [
+          "linhas": [
             [
               1,
               "Material CR-39",
@@ -7615,24 +7625,25 @@
               1.0869565217391304
             ]
           ],
-          "note": "Apriori em 200 registros; suporte mínimo 5%, confiança mínima 30%. Lift = confiança dividida pelo suporte do consequente.",
-          "formats": {
+          "nota": "Apriori em 200 registros; suporte mínimo 5%, confiança mínima 30%. Lift = confiança dividida pelo suporte do consequente.",
+          "formatos": {
             "3": "0.00",
             "4": "0.00",
             "5": "0.00"
           },
-          "rowFormats": {}
+          "formatos_linha": {},
+          "secoes": []
         },
         {
-          "name": "T3",
-          "headers": [
+          "nome": "T3",
+          "cabecalhos": [
             "Quadrante",
             "Nº de famílias",
             "Faturamento (R$)",
             "Margem média (%)",
             "Família de maior faturamento no quadrante"
           ],
-          "rows": [
+          "linhas": [
             [
               "Alto volume e alta margem",
               55,
@@ -7662,16 +7673,17 @@
               "LT PRECISION 1.60 ULTRAVEX ROXO (INT)"
             ]
           ],
-          "note": "193 famílias; medianas: volume 3 unidades e margem bruta 10,88%; alto = igual ou acima. Margem média = margem bruta dividida pelo faturamento.",
-          "formats": {
+          "nota": "193 famílias; medianas: volume 3 unidades e margem bruta 10,88%; alto = igual ou acima. Margem média = margem bruta dividida pelo faturamento.",
+          "formatos": {
             "2": "#,##0.00",
             "3": "0.00"
           },
-          "rowFormats": {}
+          "formatos_linha": {},
+          "secoes": []
         },
         {
-          "name": "T4",
-          "headers": [
+          "nome": "T4",
+          "cabecalhos": [
             "Grupo",
             "Tipo",
             "Material",
@@ -7680,7 +7692,7 @@
             "Faturamento (R$)",
             "Margem (%)"
           ],
-          "rows": [
+          "linhas": [
             [
               "Maior margem",
               "OCUPACIONAL",
@@ -7772,21 +7784,22 @@
               -14.8301923970106
             ]
           ],
-          "note": "Combinações observadas ordenadas pela margem bruta percentual; n = registros. Combinações com n pequeno têm média menos estável.",
-          "formats": {
+          "nota": "Combinações observadas ordenadas pela margem bruta percentual; n = registros. Combinações com n pequeno têm média menos estável.",
+          "formatos": {
             "5": "#,##0.00",
             "6": "0.00"
           },
-          "rowFormats": {}
+          "formatos_linha": {},
+          "secoes": []
         },
         {
-          "name": "T5",
-          "headers": [
+          "nome": "T5",
+          "cabecalhos": [
             "Indicador",
             "Rede positiva",
             "Rede negativa"
           ],
-          "rows": [
+          "linhas": [
             [
               "Pares avaliados",
               3403,
@@ -7818,18 +7831,19 @@
               14
             ]
           ],
-          "note": "R = soma da linha (influência exercida); C = soma da coluna (influência recebida). Desconectada = família sem relações na rede indicada; pares negativos contam quando a canibalização é positiva.",
-          "formats": {},
-          "rowFormats": {
+          "nota": "R = soma da linha (influência exercida); C = soma da coluna (influência recebida). Desconectada = família sem relações na rede indicada; pares negativos contam quando a canibalização é positiva.",
+          "formatos": {},
+          "formatos_linha": {
             "2": {
               "1": "0.00",
               "2": "0.00"
             }
-          }
+          },
+          "secoes": []
         },
         {
-          "name": "T6",
-          "headers": [
+          "nome": "T6",
+          "cabecalhos": [
             "Posição WSM",
             "Família",
             "Nota final F",
@@ -7844,7 +7858,7 @@
             "Nota: Exigência técnica",
             "Nota: Disponibilidade"
           ],
-          "rows": [
+          "linhas": [
             [
               1,
               "MF PRECISION DIGITAL 1.67 ULTRAVEX CZ (PERTO)",
@@ -7996,8 +8010,8 @@
               9.000000000000002
             ]
           ],
-          "note": "Notas dos nove critérios na escala 1 a 9, com critérios de custo invertidos. F = nota final, soma de peso global × nota; WSM = soma ponderada; ABC = classificação por faturamento acumulado.",
-          "formats": {
+          "nota": "Notas dos nove critérios na escala 1 a 9, com critérios de custo invertidos. F = nota final, soma de peso global × nota; WSM = soma ponderada; ABC = classificação por faturamento acumulado.",
+          "formatos": {
             "2": "0.000",
             "4": "0.00",
             "5": "0.00",
@@ -8009,11 +8023,12 @@
             "11": "0.00",
             "12": "0.00"
           },
-          "rowFormats": {}
+          "formatos_linha": {},
+          "secoes": []
         },
         {
-          "name": "T7",
-          "headers": [
+          "nome": "T7",
+          "cabecalhos": [
             "Posição WSM",
             "Família",
             "Nota final F",
@@ -8028,7 +8043,7 @@
             "Nota: Exigência técnica",
             "Nota: Disponibilidade"
           ],
-          "rows": [
+          "linhas": [
             [
               83,
               "MF PRECISION DUO EASY 1.56 CR-39 (INT)",
@@ -8180,8 +8195,8 @@
               9.000000000000002
             ]
           ],
-          "note": "Notas dos nove critérios na escala 1 a 9, com critérios de custo invertidos. F = nota final, soma de peso global × nota; WSM = soma ponderada; ABC = classificação por faturamento acumulado.",
-          "formats": {
+          "nota": "Notas dos nove critérios na escala 1 a 9, com critérios de custo invertidos. F = nota final, soma de peso global × nota; WSM = soma ponderada; ABC = classificação por faturamento acumulado.",
+          "formatos": {
             "2": "0.000",
             "4": "0.00",
             "5": "0.00",
@@ -8193,15 +8208,16 @@
             "11": "0.00",
             "12": "0.00"
           },
-          "rowFormats": {}
+          "formatos_linha": {},
+          "secoes": []
         },
         {
-          "name": "T8",
-          "headers": [
+          "nome": "T8",
+          "cabecalhos": [
             "Indicador",
             "Resultado S0"
           ],
-          "rows": [
+          "linhas": [
             [
               "Spearman WSM × ABC",
               0.09311112043994794
@@ -8227,17 +8243,18 @@
               0
             ]
           ],
-          "note": "As posições ABC e WSM são comparadas entre as 83 famílias da Classe A. WSM = soma ponderada; ABC = classificação por faturamento acumulado; Spearman = correlação entre postos, com postos médios para empates.",
-          "formats": {},
-          "rowFormats": {
+          "nota": "As posições ABC e WSM são comparadas entre as 83 famílias da Classe A. WSM = soma ponderada; ABC = classificação por faturamento acumulado; Spearman = correlação entre postos, com postos médios para empates.",
+          "formatos": {},
+          "formatos_linha": {
             "0": {
               "1": "0.0000"
             }
-          }
+          },
+          "secoes": []
         },
         {
-          "name": "T9",
-          "headers": [
+          "nome": "T9",
+          "cabecalhos": [
             "Cenário",
             "O que muda",
             "Spearman contra S0",
@@ -8246,7 +8263,7 @@
             "Famílias que entram no top 10",
             "Famílias que saem do top 10"
           ],
-          "rows": [
+          "linhas": [
             [
               "S1",
               "Pesos ±20% (18 rodadas)",
@@ -8320,23 +8337,24 @@
               "nenhuma"
             ]
           ],
-          "note": "S0 = cenário principal; S1 = 18 alterações de peso; S2–S8 = cenários alternativos definidos no briefing. S1 resume os intervalos e a união das famílias que entram ou saem do top 10.",
-          "formats": {
+          "nota": "S0 = cenário principal; S1 = 18 alterações de peso; S2–S8 = cenários alternativos definidos no briefing. S1 resume os intervalos e a união das famílias que entram ou saem do top 10.",
+          "formatos": {
             "2": "0.0000",
             "3": "0.00",
             "4": "0.00"
           },
-          "rowFormats": {}
+          "formatos_linha": {},
+          "secoes": []
         },
         {
-          "name": "T10",
-          "headers": [
+          "nome": "T10",
+          "cabecalhos": [
             "Critério",
             "Peso global (%)",
             "Contribuição média",
             "Desvio-padrão da contribuição"
           ],
-          "rows": [
+          "linhas": [
             [
               "Faturamento",
               7.317305694721014,
@@ -8392,22 +8410,23 @@
               2.2339443258544005e-16
             ]
           ],
-          "note": "Contribuição = peso global × nota (1 a 9), nas 83 famílias da Classe A; F = nota final; desvio-padrão amostral.",
-          "formats": {
+          "nota": "Contribuição = peso global × nota (1 a 9), nas 83 famílias da Classe A; F = nota final; desvio-padrão amostral.",
+          "formatos": {
             "1": "0.00",
             "2": "0.000",
             "3": "0.000"
           },
-          "rowFormats": {}
+          "formatos_linha": {},
+          "secoes": []
         }
       ]
     },
     {
-      "filename": "tabelas_apendices_E_F.xlsx",
-      "sheets": [
+      "arquivo": "tabelas_apendices_E_F.xlsx",
+      "abas": [
         {
-          "name": "E1",
-          "headers": [
+          "nome": "E1",
+          "cabecalhos": [
             "Critério",
             "Valor",
             "Balanceamento",
@@ -8415,7 +8434,7 @@
             "Resiliência",
             "Vetor de prioridade (%)"
           ],
-          "rows": [
+          "linhas": [
             [
               "Valor",
               "1",
@@ -8473,11 +8492,11 @@
               null
             ]
           ],
-          "note": "λmáx = autovalor principal; IC = índice de consistência; RC = razão de consistência. Matriz de dimensões.",
-          "formats": {
+          "nota": "λmáx = autovalor principal; IC = índice de consistência; RC = razão de consistência. Matriz de dimensões.",
+          "formatos": {
             "5": "0.00"
           },
-          "rowFormats": {
+          "formatos_linha": {
             "4": {
               "1": "0.0000"
             },
@@ -8487,18 +8506,19 @@
             "6": {
               "1": "0.0000"
             }
-          }
+          },
+          "secoes": []
         },
         {
-          "name": "E2",
-          "headers": [
+          "nome": "E2",
+          "cabecalhos": [
             "Critério",
             "Faturamento",
             "Margem",
             "Volume",
             "Vetor de prioridade (%)"
           ],
-          "rows": [
+          "linhas": [
             [
               "Faturamento",
               "1",
@@ -8542,11 +8562,11 @@
               null
             ]
           ],
-          "note": "λmáx = autovalor principal; IC = índice de consistência; RC = razão de consistência. Bloco de valor, 1ª rodada descartada.",
-          "formats": {
+          "nota": "λmáx = autovalor principal; IC = índice de consistência; RC = razão de consistência. Bloco de valor, 1ª rodada descartada.",
+          "formatos": {
             "4": "0.00"
           },
-          "rowFormats": {
+          "formatos_linha": {
             "3": {
               "1": "0.0000"
             },
@@ -8556,18 +8576,19 @@
             "5": {
               "1": "0.0000"
             }
-          }
+          },
+          "secoes": []
         },
         {
-          "name": "E3",
-          "headers": [
+          "nome": "E3",
+          "cabecalhos": [
             "Critério",
             "Faturamento",
             "Margem",
             "Volume",
             "Vetor de prioridade (%)"
           ],
-          "rows": [
+          "linhas": [
             [
               "Faturamento",
               "1",
@@ -8611,11 +8632,11 @@
               null
             ]
           ],
-          "note": "λmáx = autovalor principal; IC = índice de consistência; RC = razão de consistência. Bloco de valor, 2ª rodada descartada.",
-          "formats": {
+          "nota": "λmáx = autovalor principal; IC = índice de consistência; RC = razão de consistência. Bloco de valor, 2ª rodada descartada.",
+          "formatos": {
             "4": "0.00"
           },
-          "rowFormats": {
+          "formatos_linha": {
             "3": {
               "1": "0.0000"
             },
@@ -8625,18 +8646,19 @@
             "5": {
               "1": "0.0000"
             }
-          }
+          },
+          "secoes": []
         },
         {
-          "name": "E4",
-          "headers": [
+          "nome": "E4",
+          "cabecalhos": [
             "Critério",
             "Faturamento",
             "Margem",
             "Volume",
             "Vetor de prioridade (%)"
           ],
-          "rows": [
+          "linhas": [
             [
               "Faturamento",
               "1",
@@ -8680,11 +8702,11 @@
               null
             ]
           ],
-          "note": "λmáx = autovalor principal; IC = índice de consistência; RC = razão de consistência. Bloco de valor, 3ª rodada usada no cálculo.",
-          "formats": {
+          "nota": "λmáx = autovalor principal; IC = índice de consistência; RC = razão de consistência. Bloco de valor, 3ª rodada usada no cálculo.",
+          "formatos": {
             "4": "0.00"
           },
-          "rowFormats": {
+          "formatos_linha": {
             "3": {
               "1": "0.0000"
             },
@@ -8694,18 +8716,19 @@
             "5": {
               "1": "0.0000"
             }
-          }
+          },
+          "secoes": []
         },
         {
-          "name": "E5",
-          "headers": [
+          "nome": "E5",
+          "cabecalhos": [
             "Bloco",
             "Coluna 1",
             "Coluna 2",
             "Coluna 3",
             "Vetor de prioridade (%)"
           ],
-          "rows": [
+          "linhas": [
             [
               "Aderência estratégica (2×2)"
             ],
@@ -8776,9 +8799,9 @@
               7.656710514656253e-16
             ]
           ],
-          "note": "No bloco 2×2, RC = 0 por construção; não representa consistência perfeita do respondente. IC = índice de consistência.",
-          "formats": {},
-          "rowFormats": {
+          "nota": "No bloco 2×2, RC = 0 por construção; não representa consistência perfeita do respondente. IC = índice de consistência.",
+          "formatos": {},
+          "formatos_linha": {
             "2": {
               "4": "0.00"
             },
@@ -8806,16 +8829,17 @@
             "13": {
               "1": "0.0000"
             }
-          }
+          },
+          "secoes": []
         },
         {
-          "name": "E6",
-          "headers": [
+          "nome": "E6",
+          "cabecalhos": [
             "Critério",
             "Categoria",
             "Nota (1 a 9)"
           ],
-          "rows": [
+          "linhas": [
             [
               "Fornecedor",
               "Material Cr-39",
@@ -8902,15 +8926,16 @@
               9.000000000000002
             ]
           ],
-          "note": "17 julgamentos numéricos do respondente, organizados por categoria e critério; n = número de julgamentos.",
-          "formats": {
+          "nota": "17 julgamentos numéricos do respondente, organizados por categoria e critério; n = número de julgamentos.",
+          "formatos": {
             "2": "0"
           },
-          "rowFormats": {}
+          "formatos_linha": {},
+          "secoes": []
         },
         {
-          "name": "F1",
-          "headers": [
+          "nome": "F1",
+          "cabecalhos": [
             "Posição WSM",
             "Família",
             "Nota: Faturamento",
@@ -8927,7 +8952,7 @@
             "Variação de posições (ABC − WSM)",
             "Movimento"
           ],
-          "rows": [
+          "linhas": [
             [
               1,
               "MF PRECISION DIGITAL 1.67 ULTRAVEX CZ (PERTO)",
@@ -10340,8 +10365,8 @@
               "desceu"
             ]
           ],
-          "note": "R = soma da linha (influência exercida); C = soma da coluna (influência recebida). WSM = soma ponderada; ABC = curva ABC.",
-          "formats": {
+          "nota": "R = soma da linha (influência exercida); C = soma da coluna (influência recebida). WSM = soma ponderada; ABC = curva ABC.",
+          "formatos": {
             "11": "0.000",
             "2": "0.00",
             "3": "0.00",
@@ -10353,11 +10378,12 @@
             "9": "0.00",
             "10": "0.00"
           },
-          "rowFormats": {}
+          "formatos_linha": {},
+          "secoes": []
         },
         {
-          "name": "F2",
-          "headers": [
+          "nome": "F2",
+          "cabecalhos": [
             "Família",
             "R positivo",
             "C positivo",
@@ -10366,7 +10392,7 @@
             "C negativo",
             "R + C negativo"
           ],
-          "rows": [
+          "linhas": [
             [
               "MF PRECISION DIGITAL 1.67 ULTRAVEX CZ (PERTO)",
               1.965477183379928,
@@ -11115,8 +11141,8 @@
               5.164572621321369
             ]
           ],
-          "note": "R = soma da linha (influência exercida); C = soma da coluna (influência recebida); R + C = proeminência.",
-          "formats": {
+          "nota": "R = soma da linha (influência exercida); C = soma da coluna (influência recebida); R + C = proeminência.",
+          "formatos": {
             "1": "0.000",
             "2": "0.000",
             "3": "0.000",
@@ -11124,17 +11150,18 @@
             "5": "0.000",
             "6": "0.000"
           },
-          "rowFormats": {}
+          "formatos_linha": {},
+          "secoes": []
         },
         {
-          "name": "F3",
-          "headers": [
+          "nome": "F3",
+          "cabecalhos": [
             "Grupo",
             "Nº de famílias",
             "Atributos em comum",
             "Famílias"
           ],
-          "rows": [
+          "linhas": [
             [
               1,
               2,
@@ -11178,9 +11205,10 @@
               "LT PRECISION 1.74 Trivex VERDE (INT); MF PRECISION DUO EASY 1.67 ULTRAVEX (PERTO)"
             ]
           ],
-          "note": "Grupos de famílias com o mesmo vetor de tipo, material, revestimento e índice.",
-          "formats": {},
-          "rowFormats": {}
+          "nota": "Grupos de famílias com o mesmo vetor de tipo, material, revestimento e índice.",
+          "formatos": {},
+          "formatos_linha": {},
+          "secoes": []
         }
       ]
     }

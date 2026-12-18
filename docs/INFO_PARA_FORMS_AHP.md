@@ -2,8 +2,8 @@
 
 **Data de apuração:** 22/09/2026
 **Arquivos complementares:**
-- `classeA_83_familias.csv` — 83 famílias Classe A agregadas
-- `classeA_88_registros.csv` — 88 registros detalhados que compõem a Classe A
+- `data/classe_a_familias.csv` — 83 famílias Classe A agregadas
+- `data/classe_a_registros.csv` — 88 registros detalhados que compõem a Classe A
 
 ---
 
@@ -187,4 +187,4 @@ Quando há `|` (ex.: `BIFOCAL|MONOFOCAL`), a família tem mais de um registro co
 
 ---
 
-*Compilado a partir de `data/dados_vendas.json` — apuração em `src/analise_atributos.py` (curva ABC/Pareto).*
+*Compilado a partir de `data/dados_vendas.json` — apuração em `src/lentes/analises/atributos.py` (curva ABC/Pareto).*

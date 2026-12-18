@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Se usar este repositório, cite-o conforme abaixo."
+type: software
+title: "Análise estratégica de portfólio de lentes oftálmicas: AHP, DEMATEL e WSM"
+authors:
+  - family-names: Camargo
+    given-names: Regis
+repository-code: "https://github.com/regisscamargo/analise-estrategica-lentes"
+url: "https://github.com/regisscamargo/analise-estrategica-lentes"
+license: Apache-2.0
+preferred-citation:
+  type: software
+  title: "Análise estratégica de portfólio de lentes oftálmicas: AHP, DEMATEL e WSM"
+  authors:
+    - family-names: Camargo
+      given-names: Regis
+  notes: "Colaboração técnica. Repositório de código e resultados. A dissertação de mestrado é de autoria da pesquisadora responsável."
+  url: "https://github.com/regisscamargo/analise-estrategica-lentes"
+  year: 2026
