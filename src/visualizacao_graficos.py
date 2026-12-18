@@ -3,7 +3,7 @@
 VISUALIZADOR DE DADOS - GRÁFICOS EXECUTIVOS
 ===============================================================================
 
-Autor: Regis Camargo
+Implementação: Regis Camargo (colaboração técnica)
 Propósito: Visualização de dados para apresentação executiva
 Público-alvo: Donos de negócio, gestores administrativos (não técnicos)
 

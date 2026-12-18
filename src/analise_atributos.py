@@ -1,11 +1,11 @@
 """
 ===============================================================================
-ANÁLISE COMPLETA DE ATRIBUTOS - ENTREGA FINAL
+ANÁLISE COMPLETA DE ATRIBUTOS
 ===============================================================================
 
-Autor: Regis Camargo
+Implementação: Regis Camargo (colaboração técnica)
 Propósito: Análise multidimensional de atributos de lentes
-           para entrega no mestrado
+           para apoio técnico a pesquisa de mestrado
 
 Este script gera:
 1. Análise de combinações de atributos (Tipo x Material x Revestimento)

@@ -3,8 +3,8 @@
 ANÁLISE AVANÇADA DE VENDAS - RELATÓRIO EXECUTIVO
 ==============================================================================
 
-Autor: Regis Camargo
-Propósito: Análise estratégica de portfólio de lentes para mestrado
+Implementação: Regis Camargo (colaboração técnica)
+Propósito: Análise estratégica de portfólio de lentes em apoio a pesquisa de mestrado
 Base de dados: dados_vendas.json
 
 MÓDULOS DE ANÁLISE:

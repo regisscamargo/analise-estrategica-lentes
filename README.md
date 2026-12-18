@@ -1,6 +1,6 @@
 # Análise Estratégica de Portfólio de Lentes Oftálmicas
 
-Repositório de apoio à pesquisa de mestrado de **Regis Camargo** (2026). O trabalho investiga como priorizar famílias de lentes em um portfólio com múltiplos atributos e critérios conflitantes, combinando análise descritiva, curva ABC, matriz BCG adaptada, regras de associação e um framework de decisão integrado por **AHP**, **DEMATEL** e **WSM**.
+Repositório de **apoio técnico a uma pesquisa de mestrado (2026)**. Regis Camargo atuou como **colaborador técnico**, responsável pela implementação dos algoritmos, pela execução do pipeline de resultados e pela documentação; a dissertação é de autoria da pesquisadora responsável. O trabalho investiga como priorizar famílias de lentes em um portfólio com múltiplos atributos e critérios conflitantes, combinando análise descritiva, curva ABC, matriz BCG adaptada, regras de associação e um framework de decisão integrado por **AHP**, **DEMATEL** e **WSM**.
 
 | | |
 |---|---|
@@ -24,7 +24,7 @@ Repositório de apoio à pesquisa de mestrado de **Regis Camargo** (2026). O tra
 8. [Recorte da base, meses, produtos e preço](#8-recorte-da-base-meses-produtos-e-preço)
 9. [Documentação complementar](#9-documentação-complementar)
 10. [Como citar](#10-como-citar)
-11. [Licença e autor](#11-licença-e-autor)
+11. [Licença e créditos](#11-licença-e-créditos)
 
 ---
 
@@ -341,17 +341,17 @@ Detalhamento completo em [`docs/LIMITACOES_DADOS_E_PRECO.md`](docs/LIMITACOES_DA
 ## 10. Como citar
 
 ```text
-CAMARGO, Regis. Análise estratégica de portfólio de lentes oftálmicas:
-AHP, DEMATEL e WSM. Pesquisa de mestrado, 2026.
-Repositório: https://github.com/regisscamargo/analise-estrategica-lentes
+CAMARGO, Regis (colaboração técnica). Análise estratégica de portfólio de lentes oftálmicas:
+AHP, DEMATEL e WSM. Repositório de código e resultados, 2026.
+URL: https://github.com/regisscamargo/analise-estrategica-lentes
 ```
 
-Ao descrever a base, usar a redação recomendada na [seção 8](#8-recorte-da-base-meses-produtos-e-preço).
+A dissertação de mestrado é de autoria da pesquisadora responsável; este repositório registra apenas a contribuição técnica de Regis Camargo. Ao descrever a base, usar a redação recomendada na [seção 8](#8-recorte-da-base-meses-produtos-e-preço).
 
 ---
 
-## 11. Licença e autor
+## 11. Licença e créditos
 
 Distribuído sob a **Apache License, Version 2.0**. O texto integral está em [`LICENSE`](LICENSE) e o aviso de atribuição em [`NOTICE`](NOTICE). O corpo da licença foi mantido conforme a versão oficial; apenas o apêndice de aplicação foi preenchido com o copyright.
 
-**Autor:** Regis Camargo — pesquisa de mestrado, 2026.
+**Colaboração técnica:** Regis Camargo — implementação dos algoritmos, execução do pipeline de resultados e documentação deste repositório (2026). A dissertação de mestrado é de autoria da pesquisadora responsável.

@@ -1,8 +1,9 @@
 # Análise de atributos de lentes: relatório metodológico
 
 **Pesquisa:** Análise estratégica de portfólio de lentes oftálmicas  
-**Autor:** Regis Camargo  
-**Ano:** 2026
+**Colaboração técnica:** Regis Camargo — implementação e documentação do pipeline  
+**Ano:** 2026  
+**Dissertação:** de autoria da pesquisadora responsável; este documento registra a colaboração técnica.
 
 ---
 

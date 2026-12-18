@@ -3,7 +3,7 @@
 PAINEL DE DECISÃO ESTRATÉGICA - GRÁFICOS PARA GESTÃO
 ===============================================================================
 
-Autor: Regis Camargo
+Implementação: Regis Camargo (colaboração técnica)
 Propósito: Painel de decisão estratégica para donos de negócio
 Público-alvo: Donos, gestores e analistas de negócio (não técnicos)
 
