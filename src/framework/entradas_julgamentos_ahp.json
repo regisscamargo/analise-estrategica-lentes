@@ -1,0 +1,27 @@
+{
+  "_comentario": "Anexo v3 do instrumento, respondente proprietário responsável pela produção. Julgamentos nas comparações linha/coluna.",
+  "dimensoes": {
+    "valor_balanceamento": 3,
+    "valor_aderencia": 1,
+    "valor_resiliencia": 5,
+    "balanceamento_aderencia": 0.3333333333333333,
+    "balanceamento_resiliencia": 5,
+    "aderencia_resiliencia": 3
+  },
+  "maximizacao_valor": {
+    "faturamento_margem": 0.2,
+    "faturamento_volume": 3,
+    "margem_volume": 7
+  },
+  "rodadas_maximizacao_valor": [
+    {"id": "descartada_1", "faturamento_margem": 0.2, "faturamento_volume": 5, "margem_volume": 5, "CR_informado": 0.2541, "valida": false},
+    {"id": "descartada_2", "faturamento_margem": 0.2, "faturamento_volume": 5, "margem_volume": 9, "CR_informado": 0.1010, "valida": false},
+    {"id": "valida", "faturamento_margem": 0.2, "faturamento_volume": 3, "margem_volume": 7, "CR_informado": 0.0559, "valida": true}
+  ],
+  "aderencia_estrategica": {"positivas_negativas": 9},
+  "resiliencia": {
+    "fornecedor_personalizacao": 0.2,
+    "fornecedor_exigencia": 1,
+    "personalizacao_exigencia": 5
+  }
+}

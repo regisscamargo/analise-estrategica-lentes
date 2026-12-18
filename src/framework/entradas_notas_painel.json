@@ -1,0 +1,7 @@
+{
+  "_comentario": "Notas do instrumento conforme anexo v3. Exigência técnica propagada somente por tipo de lente.",
+  "fornecedor_material": {"CR-39": 1, "POLI": 4, "ULTRAVEX": 4, "Trivex": 9, "High-Index": 4},
+  "personalizacao_tipo": {"MONOFOCAL": 1, "BIFOCAL": 9, "PROGRESSIVA": 9, "OCUPACIONAL": 9},
+  "exigencia_tipo": {"MONOFOCAL": 1, "BIFOCAL": 5, "PROGRESSIVA": 5, "OCUPACIONAL": 5},
+  "disponibilidade_tipo": {"MONOFOCAL": 9, "BIFOCAL": 9, "PROGRESSIVA": 9, "OCUPACIONAL": 9}
+}
